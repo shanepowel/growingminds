@@ -1,23 +1,40 @@
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Button } from "./Button";
-import { ScriptNote } from "./ScriptNote";
 import { site } from "@/content/site";
 
-/** The one dark band a page is allowed. Sits directly above the footer. */
+/** Calm editorial closing invitation above the footer. */
 export function CtaBand() {
   return (
-    <section className="gm-band-dark">
-      <div className="gm-container gm-section" style={{ display: "grid", gap: 32, alignItems: "center",
-        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
-        <div>
-          <p className="gm-script" style={{ margin: 0, color: "#A9C293", fontSize: 40 }}>{site.footerCta.kicker}</p>
-          <h2 style={{ color: "#fff", margin: "8px 0 12px" }}>Ready to start?</h2>
-          <p style={{ margin: 0, fontSize: "17.5px", lineHeight: 1.65, color: "var(--color-on-dark)", maxWidth: "46ch" }}>
-            {site.footerCta.body}
-          </p>
-        </div>
-        <div style={{ display: "grid", gap: 12 }}>
-          <Button href="/contact" variant="onDark">{site.footerCta.primary}</Button>
-          <Button href={`mailto:${site.business.email}`} variant="onDark">Email me</Button>
+    <section className="border-t border-rule bg-paper">
+      <div className="gm-container py-16 md:py-20">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="flex items-start gap-5 lg:col-span-7">
+            <Image
+              src="/brand/sam-avatar.webp"
+              alt={`${site.tutor.name}, your tutor`}
+              width={64}
+              height={64}
+              className="mt-1 shrink-0 rounded-[8px] border border-rule object-cover"
+            />
+            <div>
+              <p className="gm-eyebrow mt-0 mb-2">{site.footerCta.kicker}</p>
+              <h2 className="mb-3">Let&rsquo;s talk about your child</h2>
+              <p className="m-0 max-w-[48ch] text-[16.5px] leading-[1.65] text-body">
+                {site.footerCta.body}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+            <Button href="/contact">
+              <span>{site.footerCta.primary}</span>
+              <ArrowRight size={16} strokeWidth={2} aria-hidden />
+            </Button>
+            <Button href={`mailto:${site.business.email}`} variant="secondary">
+              Email {site.tutor.name}
+            </Button>
+          </div>
         </div>
       </div>
     </section>

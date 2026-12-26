@@ -5,8 +5,10 @@ export function StatusBanner() {
   const message = site.statusBanner[site.status];
   if (!message) return null;
   return (
-    <div role="status" style={{ background: "var(--color-warn)", color: "#3A2E0B", textAlign: "center",
-      padding: "9px 24px", fontSize: "14.5px", fontWeight: 700 }}>
+    <div
+      role="status"
+      className="border-b border-ink/15 bg-warn px-6 py-2.5 text-center text-[14.5px] font-semibold text-ink-deep"
+    >
       {message}
     </div>
   );

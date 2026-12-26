@@ -1,31 +1,26 @@
-import { GraduationCap, ShieldCheck, Monitor } from "lucide-react";
 import { site } from "@/content/site";
 
-const icons = [GraduationCap, ShieldCheck, Monitor];
-
-/** Sage band directly under the hero. Trust above the fold on mobile. */
+/** Ruled three-column credentials ledger directly under the hero. */
 export function TrustBar() {
   return (
     <section className="gm-band">
-      <div className="gm-container" style={{ paddingBlock: 28, display: "grid", gap: 24,
-        gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-        {site.trust.map((t, i) => {
-          const Icon = icons[i] ?? GraduationCap;
-          return (
-            <div key={t.title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-              <span style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: "50%", background: "#fff",
-                border: "1px solid var(--color-sage-line)", display: "grid", placeItems: "center", color: "var(--color-green)" }}>
-                <Icon size={22} strokeWidth={1.9} aria-hidden />
-              </span>
-              <div>
-                <p style={{ margin: "0 0 3px", fontWeight: 800, fontSize: 17, color: "var(--color-ink)", lineHeight: 1.25 }}>
-                  {t.title}
-                </p>
-                <p style={{ margin: 0, fontSize: "14.5px", color: "var(--color-body-dark)", lineHeight: 1.5 }}>{t.body}</p>
-              </div>
+      <div className="gm-container">
+        <div className="grid grid-cols-1 divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
+          {site.trust.map((t, i) => (
+            <div
+              key={t.title}
+              className="py-6 md:px-7 md:py-7 md:first:pl-0 md:last:pr-0"
+            >
+              <p className="mt-0 mb-2 font-mono text-[11.5px] font-medium tracking-[0.12em] text-ochre">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <p className="mt-0 mb-1.5 font-display text-[21px] font-medium leading-snug text-ink">
+                {t.title}
+              </p>
+              <p className="m-0 text-[14.5px] leading-[1.6] text-body">{t.body}</p>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

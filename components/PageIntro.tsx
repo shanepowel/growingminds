@@ -1,26 +1,24 @@
 import type { ReactNode } from "react";
-import { Blob } from "./Blob";
-import { ScriptNote } from "./ScriptNote";
 
 type Props = {
   title: string;
-  lead: string;
-  kicker?: string;      // Caveat line above the h1
-  children?: ReactNode; // chips, buttons
+  lead: ReactNode;
+  kicker?: string;
+  children?: ReactNode;
   narrow?: boolean;
 };
 
-/** The top of every route except home. Shaped, so the page opens with the motif. */
+/** Clean editorial opening for every route except home. */
 export function PageIntro({ title, lead, kicker, children, narrow }: Props) {
   return (
-    <section className="gm-shaped" style={{ background: "var(--color-paper)" }}>
-      <Blob tone="peach" shape="b" size={300} top={-80} right={-120} />
-      <Blob tone="sage" shape="a" size={240} bottom={-90} left={-110} />
-      <div className={`${narrow ? "gm-container-narrow" : "gm-container"} gm-section`} style={{ position: "relative" }}>
-        {kicker && <ScriptNote>{kicker}</ScriptNote>}
-        <h1 style={{ maxWidth: "15ch", margin: kicker ? "6px 0 16px" : "0 0 16px" }}>{title}</h1>
-        <p className="gm-lead" style={{ margin: 0, maxWidth: "54ch" }}>{lead}</p>
-        {children && <div style={{ marginTop: 26 }}>{children}</div>}
+    <section className="border-b border-rule bg-paper">
+      <div className={`${narrow ? "gm-container-narrow" : "gm-container"} py-14 md:py-18`}>
+        {kicker && <p className="gm-eyebrow mt-0 mb-3.5">{kicker}</p>}
+        <h1 className="max-w-[18ch]" style={{ fontSize: "var(--text-h1-page)" }}>
+          {title}
+        </h1>
+        <p className="gm-lead mt-4 mb-0 max-w-[58ch]">{lead}</p>
+        {children && <div className="mt-9">{children}</div>}
       </div>
     </section>
   );

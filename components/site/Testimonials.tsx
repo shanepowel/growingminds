@@ -7,48 +7,36 @@ export function publishedTestimonials() {
 }
 
 /**
- * Parent testimonials. Placeholder slots are hidden rather than shown as gaps;
- * render nothing at all when there is no real quote yet.
+ * Editorial pull-quote section. Renders nothing when no permitted quote exists.
  */
-export function Testimonials({ heading = "What parents say" }: { heading?: string }) {
+export function Testimonials({ heading = "From a parent" }: { heading?: string }) {
   const quotes = publishedTestimonials();
   if (quotes.length === 0) return null;
 
   return (
-    <>
-      <h2 style={{ textAlign: "center", margin: "0 0 26px" }}>{heading}</h2>
+    <div className={quotes.length === 1 ? "mx-auto max-w-[780px]" : ""}>
+      <p className="gm-eyebrow mt-0 mb-5">{heading}</p>
       <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: 20,
-          maxWidth: quotes.length === 1 ? 720 : undefined,
-          marginInline: "auto",
-        }}
+        className={
+          quotes.length === 1
+            ? "grid grid-cols-1"
+            : "grid grid-cols-1 gap-10 md:grid-cols-2"
+        }
       >
         {quotes.map((t, i) => (
-          <figure key={i} className="gm-card" style={{ margin: 0 }}>
-            <div
-              aria-hidden
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: 34,
-                color: "var(--color-green-soft)",
-                lineHeight: 0.6,
-                marginBottom: 12,
-              }}
-            >
-              &ldquo;
-            </div>
-            <blockquote style={{ margin: 0, fontSize: "16.5px", lineHeight: 1.6, color: "var(--color-body-dark)" }}>
-              {t.quote}
+          <figure
+            key={i}
+            className="m-0 border-l-2 border-ink pl-6 md:pl-8"
+          >
+            <blockquote className="m-0 font-display text-[23px] leading-[1.45] font-normal text-ink md:text-[27px]">
+              &ldquo;{t.quote}&rdquo;
             </blockquote>
-            <figcaption style={{ marginTop: 16, fontWeight: 800, color: "var(--color-green)", fontSize: "14.5px" }}>
+            <figcaption className="mt-5 font-mono text-[12.5px] tracking-[0.06em] text-muted uppercase">
               {t.byline}
             </figcaption>
           </figure>
         ))}
       </div>
-    </>
+    </div>
   );
 }

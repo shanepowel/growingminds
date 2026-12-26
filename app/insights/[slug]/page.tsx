@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { PageIntro } from "@/components/PageIntro";
 import { Section } from "@/components/Section";
 import { CtaBand } from "@/components/CtaBand";
@@ -41,15 +42,36 @@ export default async function InsightPage({
 
   return (
     <>
-      <PageIntro kicker={insight.tag} title={insight.title} lead={insight.blurb} narrow />
+      <PageIntro
+        kicker={`${insight.tag} · ${insight.read}`}
+        title={insight.title}
+        lead={insight.blurb}
+        narrow
+      >
+        <Link
+          href="/insights"
+          className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-muted hover:text-ink"
+        >
+          <ArrowLeft size={15} strokeWidth={2} aria-hidden />
+          <span>All parent notes</span>
+        </Link>
+      </PageIntro>
+
       <Section narrow>
-        <article style={{ maxWidth: "68ch" }}>
+        <article className="max-w-[64ch]">
           <InsightBody value={insight.body} />
         </article>
-        <Link href="/insights" style={{ display: "inline-block", marginTop: 12, fontWeight: 800, fontSize: 16 }}>
-          &larr; Back to Insights
-        </Link>
+        <div className="mt-10 border-t border-rule pt-6">
+          <Link
+            href="/insights"
+            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink hover:text-green"
+          >
+            <ArrowLeft size={15} strokeWidth={2} aria-hidden />
+            <span>Back to Insights</span>
+          </Link>
+        </div>
       </Section>
+
       <CtaBand />
     </>
   );

@@ -6,7 +6,8 @@ import { listInsights } from "@/lib/insights";
 
 export const metadata: Metadata = {
   title: "Insights",
-  description: "Short, practical notes for parents of Reception, Year 1 and Year 2 children on phonics, maths, reading and handwriting.",
+  description:
+    "Short, practical notes for parents of Reception, Year 1 and Year 2 children on phonics, maths, reading and handwriting.",
   alternates: { canonical: "/insights" },
 };
 
@@ -18,11 +19,12 @@ export default async function InsightsPage() {
   return (
     <>
       <PageIntro
+        kicker="Notes for parents"
         title="Insights"
         lead="Short, practical notes for parents of Reception, Year 1 and Year 2 children. Written from fifteen years of watching where KS1 children get stuck, and what actually helps at home."
         narrow
       >
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {insights.map((insight) => (
             <InsightCard key={insight.slug} insight={insight} />
           ))}

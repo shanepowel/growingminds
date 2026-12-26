@@ -1,24 +1,23 @@
 import { site } from "@/content/site";
+import { withSocialIcons } from "@/components/site/SocialIcon";
 
-/** "Getting started" on /curriculum. Numbers sit in alternating blob discs. */
+/** "Getting started" on /curriculum: ruled four-column editorial sequence. */
 export function StepList() {
   return (
-    <ol style={{ display: "grid", gap: 20, listStyle: "none", margin: 0, padding: 0,
-      gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
-      {site.gettingStarted.map((step, i) => {
-        const warm = i % 2 === 1;
-        return (
-          <li key={step.n} style={{ paddingTop: 14 }}>
-            <span aria-hidden style={{ display: "grid", placeItems: "center", width: 56, height: 56,
-              borderRadius: warm ? "var(--radius-blob-b)" : "var(--radius-blob)",
-              background: warm ? "var(--color-peach)" : "var(--color-sage)",
-              fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 700,
-              color: "var(--color-ink)", marginBottom: 14 }}>{step.n}</span>
-            <p style={{ margin: "0 0 6px", fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>{step.title}</p>
-            <p style={{ margin: 0, fontSize: "15.5px", color: "var(--color-body)", lineHeight: 1.55 }}>{step.body}</p>
-          </li>
-        );
-      })}
+    <ol className="m-0 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      {site.gettingStarted.map((step) => (
+        <li key={step.n} className="border-t border-ink/30 pt-5">
+          <span className="mb-3 block font-mono text-[12.5px] font-medium tracking-[0.12em] text-ochre">
+            STEP {step.n}
+          </span>
+          <p className="mt-0 mb-2 font-display text-[22px] font-medium leading-snug text-ink">
+            {step.title}
+          </p>
+          <p className="m-0 text-[15px] leading-[1.65] text-body">
+            {withSocialIcons(step.body)}
+          </p>
+        </li>
+      ))}
     </ol>
   );
 }

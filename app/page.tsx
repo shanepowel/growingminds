@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Check, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
-import { getIcon } from "@/lib/icons";
 import { Hero } from "@/components/Hero";
 import { TrustBar } from "@/components/TrustBar";
 import { Section } from "@/components/Section";
-import { Card } from "@/components/Card";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Button } from "@/components/Button";
+import { BlobImage } from "@/components/BlobImage";
 import { CtaBand } from "@/components/CtaBand";
 import { Testimonials, publishedTestimonials } from "@/components/site/Testimonials";
 
@@ -17,167 +16,168 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
 
-      {/* I specialise in + how it works */}
+      {/* Subjects index + Three ways to learn */}
       <Section>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 34,
-            alignItems: "start",
-          }}
-        >
-          <Card tone="sage">
-            <h2 style={{ fontSize: 26, marginBottom: 18 }}>I specialise in</h2>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {site.subjects.map((s) => (
-                <li key={s.slug} style={{ display: "flex", gap: 13, alignItems: "flex-start", padding: "9px 0" }}>
-                  <span
-                    aria-hidden
-                    style={{
-                      flex: "0 0 auto",
-                      width: 24,
-                      height: 24,
-                      borderRadius: "50%",
-                      background: "var(--color-green)",
-                      color: "#fff",
-                      display: "grid",
-                      placeItems: "center",
-                      marginTop: 2,
-                    }}
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Eyebrow>Key Stage 1</Eyebrow>
+            <h2 className="mb-3">I specialise in</h2>
+            <p className="mt-0 mb-7 text-[15.5px] leading-[1.6] text-body">
+              Five core areas, tailored to your child&rsquo;s school phonics scheme and pace.
+            </p>
+            <ul className="m-0 list-none p-0">
+              {site.subjects.map((s, i) => (
+                <li key={s.slug} className="gm-ruled-row">
+                  <Link
+                    href={`/curriculum#${s.slug}`}
+                    className="group flex items-baseline gap-4 py-4 no-underline hover:no-underline"
                   >
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                  <span>
-                    <span style={{ display: "block", fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>
-                      {s.title}
+                    <span className="shrink-0 font-mono text-[12px] tracking-[0.08em] text-ochre">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span style={{ display: "block", fontSize: 15, color: "var(--color-body)", lineHeight: 1.5 }}>
-                      {s.blurb}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[21px] font-medium text-ink transition-colors group-hover:text-green">
+                        {s.title}
+                      </span>
+                      <span className="mt-0.5 block text-[14.5px] leading-[1.5] text-body">
+                        {s.blurb}
+                      </span>
                     </span>
-                  </span>
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden
+                      className="mt-1 shrink-0 text-muted transition-colors group-hover:text-ink"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
-            <div style={{ borderTop: "1px dashed var(--color-green-soft)", margin: "16px 0 14px" }} />
-            <p style={{ margin: 0, fontWeight: 800, color: "var(--color-green)", fontSize: 16 }}>
-              KS1 specialist tutoring
+            <p className="mt-5 mb-0 text-[14px] text-muted">
+              Reception, Year 1 and Year 2 &middot; Online or face to face.
             </p>
-            <p style={{ margin: 0, fontSize: 15, color: "var(--color-body)" }}>
-              Sessions available online or face to face.
-            </p>
-          </Card>
+          </div>
 
-          <div>
+          <div className="lg:col-span-7">
             <Eyebrow>How it works</Eyebrow>
-            <h2 style={{ marginBottom: 12 }}>Three ways to learn</h2>
-            <p className="gm-lead" style={{ margin: "0 0 22px", maxWidth: "48ch" }}>
+            <h2 className="mb-3">Three ways to learn</h2>
+            <p className="gm-lead mt-0 mb-7 max-w-[52ch]">
               Pick whatever fits your family. Some children settle best at their own kitchen table, others love the
               novelty of a shared whiteboard.
             </p>
-            <div style={{ display: "grid", gap: 14 }}>
-              {site.modes.map((m) => {
-                const Icon = getIcon(m.icon);
-                return (
-                  <Card key={m.id} href="/curriculum">
-                    <span style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                      <span
-                        aria-hidden
-                        style={{
-                          flex: "0 0 auto",
-                          width: 46,
-                          height: 46,
-                          borderRadius: "50%",
-                          background: "var(--color-sage-pale)",
-                          color: "var(--color-ink)",
-                          display: "grid",
-                          placeItems: "center",
-                        }}
-                      >
-                        <Icon size={20} strokeWidth={1.9} />
-                      </span>
-                      <span style={{ minWidth: 0 }}>
-                        <span style={{ display: "block", fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>
-                          {m.title}
-                        </span>
-                        <span style={{ display: "block", fontSize: 15, color: "var(--color-body)", lineHeight: 1.5 }}>
-                          {m.short}
-                        </span>
-                      </span>
-                      <ChevronRight size={20} aria-hidden style={{ marginInlineStart: "auto", color: "var(--color-green-mid)", flex: "0 0 auto" }} />
+
+            <div className="mb-8">
+              {site.modes.map((m) => (
+                <Link
+                  key={m.id}
+                  href="/curriculum"
+                  className="group gm-ruled-row flex items-center justify-between gap-6 py-5 no-underline hover:no-underline"
+                >
+                  <div className="min-w-0">
+                    <span className="block font-display text-[22px] font-medium text-ink transition-colors group-hover:text-green">
+                      {m.title}
                     </span>
-                  </Card>
-                );
-              })}
+                    <span className="mt-1 block max-w-[52ch] text-[15px] leading-[1.55] text-body">
+                      {m.short}
+                    </span>
+                  </div>
+                  <ArrowRight
+                    size={18}
+                    strokeWidth={1.75}
+                    aria-hidden
+                    className="shrink-0 text-muted transition-colors group-hover:text-ink"
+                  />
+                </Link>
+              ))}
             </div>
+
+            <BlobImage
+              src="/brand/tutoring-space.webp"
+              alt="Phonics, Early Reading, Maths and Handwriting books, a tablet and an Aa Bb notebook on Sam's desk"
+              minHeight={260}
+              objectPosition="center"
+              caption="Practical KS1 books, phonics flashcards and hands-on maths resources"
+            />
           </div>
         </div>
       </Section>
 
-      {/* Testimonials */}
+      {/* Parent quote */}
       {publishedTestimonials().length > 0 && (
         <Section tone="sage">
           <Testimonials />
         </Section>
       )}
 
-      {/* Pricing teaser + FAQ teaser */}
+      {/* Fee ledger + Common questions */}
       <Section>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 34,
-            alignItems: "start",
-          }}
-        >
-          <Card tone="dark">
-            <p className="gm-eyebrow" style={{ color: "var(--color-sage)", margin: "0 0 10px" }}>
-              Pricing
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="gm-card-dark lg:col-span-6">
+            <p className="mt-0 mb-2 font-mono text-[12px] font-medium tracking-[0.12em] text-ochre-soft uppercase">
+              Fees
             </p>
-            <h2 style={{ color: "#fff", margin: "0 0 8px" }}>Simple and clear</h2>
-            <p style={{ color: "var(--color-on-dark)", fontSize: 16, margin: "0 0 10px" }}>{site.pricingSummary.heading}</p>
-            <ul style={{ listStyle: "none", margin: "0 0 14px", padding: 0 }}>
+            <h2 className="mb-2 text-white">Simple and clear</h2>
+            <p className="mt-0 mb-6 text-[15.5px] text-on-dark">
+              {site.pricingSummary.heading}
+            </p>
+
+            <ul className="m-0 mb-6 list-none divide-y divide-white/15 border-y border-white/15 p-0">
               {site.pricingSummary.prices.map((p) => (
-                <li key={p.label} style={{ display: "flex", alignItems: "baseline", gap: 14, padding: "8px 0" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: 40, fontWeight: 700, lineHeight: 1, color: "#fff", minWidth: "2.4ch" }}>
-                    {p.price}
-                  </span>
-                  <span>
-                    <span style={{ display: "block", color: "#fff", fontWeight: 800, fontSize: 16 }}>{p.label}</span>
+                <li
+                  key={p.label}
+                  className="flex items-baseline justify-between gap-6 py-4"
+                >
+                  <div className="min-w-0">
+                    <span className="block text-[16px] font-semibold text-white">
+                      {p.label}
+                    </span>
                     {"note" in p && (
-                      <span style={{ display: "block", color: "var(--color-on-dark)", fontSize: 14, lineHeight: 1.5 }}>{p.note}</span>
+                      <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-on-dark/90">
+                        {p.note}
+                      </span>
                     )}
+                  </div>
+                  <span className="shrink-0 font-display text-[36px] leading-none font-medium text-white tabular-nums">
+                    {p.price}
                   </span>
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: "15.5px", color: "var(--color-on-dark)", lineHeight: 1.6, margin: "0 0 20px" }}>
+
+            <p className="mt-0 mb-6 text-[14.5px] leading-[1.6] text-on-dark">
               {site.pricingSummary.note}
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+
+            <div className="flex flex-wrap gap-3">
               <Button href="/costs" variant="onDark">
                 {site.pricingSummary.fullCta}
               </Button>
-              <Button href={site.blockQuoteHref} variant="onDark">
-                {site.pricingSummary.quoteCta} &rarr;
+              <Button href={site.blockQuoteHref} variant="onDarkOutline">
+                <span>{site.pricingSummary.quoteCta}</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden />
               </Button>
             </div>
-          </Card>
+          </div>
 
-          <div>
-            <h2 style={{ margin: "0 0 18px" }}>Common questions</h2>
-            {site.faqTeaser.map((f, i) => (
-              <div key={i} style={{ borderBottom: "1px dashed var(--color-sage-line)", padding: "14px 0" }}>
-                <p style={{ margin: "0 0 5px", fontWeight: 800, fontSize: 17, color: "var(--color-ink)" }}>{f.q}</p>
-                <p style={{ margin: 0, fontSize: "15.5px", color: "var(--color-body)", lineHeight: 1.6 }}>{f.a}</p>
-              </div>
-            ))}
+          <div className="lg:col-span-6 lg:pl-4">
+            <Eyebrow>Questions</Eyebrow>
+            <h2 className="mb-6">Common questions</h2>
+            <div>
+              {site.faqTeaser.map((f, i) => (
+                <div key={i} className="gm-ruled-row py-5">
+                  <p className="mt-0 mb-2 font-display text-[21px] font-medium leading-snug text-ink">
+                    {f.q}
+                  </p>
+                  <p className="m-0 text-[15.5px] leading-[1.65] text-body">{f.a}</p>
+                </div>
+              ))}
+            </div>
             <Link
               href="/faqs"
-              style={{ display: "inline-block", marginTop: 18, fontWeight: 800, fontSize: 16, color: "var(--color-green)" }}
+              className="mt-6 inline-flex items-center gap-1.5 text-[15.5px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:text-green hover:decoration-green"
             >
-              All questions answered &rarr;
+              <span>All questions answered</span>
+              <ArrowRight size={16} strokeWidth={2} aria-hidden />
             </Link>
           </div>
         </div>

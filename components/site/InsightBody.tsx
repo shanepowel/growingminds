@@ -1,33 +1,34 @@
 import { PortableText, type PortableTextComponents, type PortableTextBlock } from "@portabletext/react";
+import { Check } from "lucide-react";
 
 const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
-      <p style={{ margin: "0 0 20px", fontSize: 17, lineHeight: 1.75, color: "var(--color-body-dark)" }}>
+      <p className="mt-0 mb-5 text-[17px] leading-[1.78] text-body-dark">
         {children}
       </p>
     ),
     h2: ({ children }) => (
-      <h2 style={{ fontSize: 24, margin: "30px 0 10px" }}>{children}</h2>
+      <h2 className="mt-10 mb-3.5 text-[26px] leading-[1.2]">{children}</h2>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul style={{ margin: "0 0 20px", paddingLeft: 0, listStyle: "none", display: "grid", gap: 8 }}>
+      <ul className="mt-0 mb-6 grid list-none gap-2.5 border-y border-rule py-4 pl-0">
         {children}
       </ul>
     ),
   },
   listItem: {
     bullet: ({ children }) => (
-      <li style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-        <span
+      <li className="flex items-start gap-3">
+        <Check
+          size={16}
+          strokeWidth={2}
           aria-hidden
-          style={{ flex: "0 0 auto", width: 20, height: 20, borderRadius: "50%", background: "var(--color-green)", color: "#fff", display: "grid", placeItems: "center", fontSize: 11, fontWeight: 800, marginTop: 4 }}
-        >
-          &#10003;
-        </span>
-        <span style={{ fontSize: "16.5px", lineHeight: 1.6, color: "var(--color-body-dark)" }}>{children}</span>
+          className="mt-1.5 shrink-0 text-green"
+        />
+        <span className="text-[16.5px] leading-[1.65] text-body-dark">{children}</span>
       </li>
     ),
   },

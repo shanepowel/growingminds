@@ -1,22 +1,35 @@
+import { ArrowRight } from "lucide-react";
 import { Button } from "./Button";
 
 type Price = { label: string; price: string; duration?: string; note: string; cta?: string };
 
-/** One tier on /costs. A worded price ("Price on application") sets smaller than a figure. */
+/** One fee tier on /costs. */
 export function PriceCard({ tier, ctaHref }: { tier: Price; ctaHref?: string }) {
   const worded = tier.price.length > 8;
   return (
-    <div className="gm-card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <p style={{ margin: 0, fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>{tier.label}</p>
-      <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: worded ? 28 : 44, fontWeight: 700,
-        color: "var(--color-green)", lineHeight: worded ? 1.15 : 1 }}>{tier.price}</p>
-      {tier.duration && (
-        <p style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "var(--color-green-mid)" }}>{tier.duration}</p>
-      )}
-      <p style={{ margin: "4px 0 0", fontSize: "15.5px", color: "var(--color-body)", lineHeight: 1.6 }}>{tier.note}</p>
+    <div className="gm-card flex flex-col justify-between gap-4">
+      <div>
+        <p className="mt-0 mb-3 font-mono text-[12px] font-medium tracking-[0.1em] text-ochre uppercase">
+          {tier.label}
+        </p>
+        <p
+          className={`m-0 font-display font-medium text-ink tabular-nums ${
+            worded ? "text-[26px] leading-[1.2]" : "text-[44px] leading-none"
+          }`}
+        >
+          {tier.price}
+        </p>
+        {tier.duration && (
+          <p className="mt-2 mb-0 text-[14.5px] font-semibold text-green">{tier.duration}</p>
+        )}
+        <p className="mt-3 mb-0 text-[15px] leading-[1.6] text-body">{tier.note}</p>
+      </div>
       {tier.cta && ctaHref && (
-        <div style={{ marginTop: "auto", paddingTop: 8 }}>
-          <Button href={ctaHref} variant="secondary">{tier.cta} &rarr;</Button>
+        <div className="pt-2">
+          <Button href={ctaHref} variant="secondary">
+            <span>{tier.cta}</span>
+            <ArrowRight size={15} strokeWidth={2} aria-hidden />
+          </Button>
         </div>
       )}
     </div>

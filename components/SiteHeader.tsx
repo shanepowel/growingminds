@@ -1,71 +1,78 @@
 import Link from "next/link";
-import { Mail, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { LogoMark } from "./LogoMark";
 import { site } from "@/content/site";
 
-/** Two rows. Sage trust strip (not sticky) then the sticky brand + nav bar. */
+/** Single clean editorial header; sticky on tablet and desktop, compact on phones. */
 export function SiteHeader({ pathname }: { pathname: string }) {
   return (
-    <>
-      <div style={{ background: "var(--color-sage-pale)", color: "var(--color-body-dark)" }}>
-        <div className="gm-container" style={{ paddingBlock: 7, display: "flex", flexWrap: "wrap",
-          alignItems: "center", justifyContent: "center", gap: "2px 10px", fontSize: 12, fontWeight: 700,
-          letterSpacing: ".01em", textAlign: "center" }}>
-          <span>{site.business.credentialLine}</span>
-          <span style={{ color: "var(--color-clay-ink)" }} aria-hidden>&#10022;</span>
-          <span>{site.business.deliveryLine}</span>
-        </div>
-      </div>
-
-      <header style={{ position: "sticky", top: 0, zIndex: 40, background: "rgba(247,246,241,.97)",
-        backdropFilter: "blur(10px)", borderBottom: "1px solid var(--color-rule)" }}>
-        <div className="gm-container" style={{ paddingBlock: 9, display: "flex", flexWrap: "wrap",
-          alignItems: "center", gap: "10px 26px" }}>
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 12, flex: "0 0 auto" }}>
-            <LogoMark size={46} />
-            <span>
-              <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 19,
-                color: "var(--color-ink)", lineHeight: 1.05, whiteSpace: "nowrap" }}>Growing Minds</span>
-              <span style={{ display: "block", fontSize: "9.5px", letterSpacing: ".3em", color: "var(--color-body)",
-                fontWeight: 700, marginTop: 1 }}>TUTORING</span>
+    <header className="border-b border-rule bg-paper/95 backdrop-blur-sm md:sticky md:top-0 md:z-40">
+      <div className="gm-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 md:gap-x-6">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 no-underline hover:no-underline md:gap-3"
+        >
+          <LogoMark size={36} />
+          <span className="leading-none">
+            <span className="block font-display text-[18.5px] font-medium tracking-[-0.02em] whitespace-nowrap text-ink md:text-[20px]">
+              Growing Minds
             </span>
-          </Link>
+            <span className="mt-0.5 block font-mono text-[9px] font-medium tracking-[0.26em] text-muted uppercase">
+              Tutoring
+            </span>
+          </span>
+        </Link>
 
-          {/* wraps to two lines on a phone: never scroll-clip a nav item */}
-          <nav aria-label="Main" style={{ display: "flex", flexWrap: "wrap", alignItems: "center",
-            gap: "2px 6px", flex: "1 1 auto", minWidth: 0 }}>
-            {site.nav.map((item) => (
-              <Link key={item.href} href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className={`gm-navlink ${pathname === item.href ? "gm-navlink-active" : ""}`}>
+        <nav
+          aria-label="Main"
+          className="order-3 flex w-full flex-wrap items-center gap-x-3.5 gap-y-0 border-t border-rule-soft pt-1 md:order-2 md:w-auto md:gap-x-5 md:border-t-0 md:pt-0"
+        >
+          {site.nav.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`gm-navlink text-[14px] md:text-[15px] ${active ? "gm-navlink-active" : ""}`}
+              >
                 {item.label}
               </Link>
-            ))}
-          </nav>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flex: "0 0 auto" }}>
-            <Link href={site.navCta.href} className="gm-btn gm-btn-cta">
-              {site.navCta.label}
-              <span className="gm-btn-arrow" aria-hidden>
-                <Mail size={13} strokeWidth={2} />
-              </span>
+            );
+          })}
+          {site.pupilArea.enabled && (
+            <Link
+              href="/pupil-area"
+              aria-current={pathname === "/pupil-area" ? "page" : undefined}
+              className={`gm-navlink gap-1.5 text-[14px] md:hidden ${pathname === "/pupil-area" ? "gm-navlink-active" : ""}`}
+            >
+              <UserRound size={14} strokeWidth={1.75} aria-hidden />
+              <span>Pupil area</span>
             </Link>
-            {site.pupilArea.enabled && (
-              <Link href="/pupil-area" style={{ display: "flex", alignItems: "center", gap: 9, minHeight: 44,
-                padding: "0 4px", whiteSpace: "nowrap", color: "var(--color-ink)" }}>
-                <span style={{ width: 26, height: 26, borderRadius: "50%", border: "1.6px solid var(--color-green-mid)",
-                  color: "var(--color-green-mid)", display: "grid", placeItems: "center", flex: "0 0 auto" }}>
-                  <UserRound size={16} strokeWidth={1.9} aria-hidden />
-                </span>
-                <span style={{ lineHeight: 1.15 }}>
-                  <span style={{ display: "block", fontSize: "13.5px", fontWeight: 800 }}>Pupil Area</span>
-                  <span style={{ display: "block", fontSize: "12.5px", color: "var(--color-body)" }}>Sign in</span>
-                </span>
-              </Link>
-            )}
-          </div>
+          )}
+        </nav>
+
+        <div className="order-2 flex shrink-0 items-center gap-3 md:order-3">
+          {site.pupilArea.enabled && (
+            <Link
+              href="/pupil-area"
+              className="hidden min-h-11 items-center gap-1.5 px-2 text-[14.5px] font-medium whitespace-nowrap text-body hover:text-ink md:inline-flex"
+            >
+              <UserRound size={16} strokeWidth={1.75} aria-hidden />
+              <span>Pupil area</span>
+            </Link>
+          )}
+          <Link
+            href={site.navCta.href}
+            className="gm-btn gm-btn-primary px-3.5 py-2 text-[14px] md:px-4 md:py-2.5 md:text-[14.5px]"
+          >
+            {site.navCta.label}
+          </Link>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

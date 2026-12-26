@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Nunito, Caveat } from "next/font/google";
+import { Newsreader, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -7,24 +7,25 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StatusBanner } from "@/components/StatusBanner";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 
-const sourceSerif = Source_Serif_4({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-source-serif",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const nunito = Nunito({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-nunito",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const caveat = Caveat({
+const ibmMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-caveat",
+  weight: ["400", "500"],
+  variable: "--font-ibm-mono",
   display: "swap",
 });
 
@@ -54,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body
-        className={`${sourceSerif.variable} ${nunito.variable} ${caveat.variable}`}
+        className={`${newsreader.variable} ${dmSans.variable} ${ibmMono.variable}`}
       >
         <HeaderBar />
         <StatusBanner />
