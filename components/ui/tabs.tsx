@@ -25,8 +25,8 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       className={cn(
         "-mb-px inline-flex min-h-11 cursor-pointer items-center border-b-2 border-transparent bg-transparent px-0.5 py-2.5",
         "font-body text-[15.5px] font-medium text-muted transition-colors",
-        "hover:text-ink data-[state=active]:border-ink data-[state=active]:font-semibold data-[state=active]:text-ink",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green",
+        "hover:text-ink data-[state=active]:border-accent data-[state=active]:font-semibold data-[state=active]:text-ink",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         className,
       )}
       {...props}

@@ -29,7 +29,7 @@ export default function PupilAreaPage() {
       <Section narrow>
         <div className="gm-card-dark mb-12 flex flex-wrap items-center justify-between gap-8">
           <div className="min-w-0 flex-1 basis-[300px]">
-            <p className="mt-0 mb-2 font-mono text-[12px] tracking-[0.12em] text-ochre-soft uppercase">
+            <p className="gm-eyebrow-dark mt-0 mb-2">
               {site.pupilArea.signIn.eyebrow}
             </p>
             <h2 className="mb-3 text-white">{site.pupilArea.signIn.title}</h2>
@@ -90,11 +90,11 @@ export default function PupilAreaPage() {
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
           {site.pupilArea.safety.cards.map((c, i) => (
-            <div key={c.h} className="border-t border-ink/25 pt-4">
-              <p className="mt-0 mb-1.5 font-mono text-[11.5px] tracking-[0.1em] text-ochre">
+            <div key={c.h} className="border-t-2 border-ink/20 pt-4">
+              <p className="gm-numeral mt-0 mb-1.5 text-[18px] text-accent-text">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <p className="mt-0 mb-1.5 font-display text-[20px] font-medium text-ink">{c.h}</p>
+              <p className="mt-0 mb-1.5 font-display text-[21px] font-medium text-ink">{c.h}</p>
               <p className="m-0 text-[15px] leading-[1.65] text-body-dark">{c.p}</p>
             </div>
           ))}

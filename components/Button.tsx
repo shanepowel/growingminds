@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "onDark" | "onDarkOutline";
+type Variant = "primary" | "accent" | "secondary" | "onDark" | "onDarkOutline";
 
 type Props = {
   children: ReactNode;
@@ -16,6 +16,8 @@ function variantClass(variant: Variant): string {
   switch (variant) {
     case "primary":
       return "gm-btn gm-btn-primary";
+    case "accent":
+      return "gm-btn gm-btn-accent";
     case "secondary":
       return "gm-btn gm-btn-secondary";
     case "onDark":

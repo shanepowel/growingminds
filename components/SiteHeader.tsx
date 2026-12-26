@@ -1,32 +1,35 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { UserRound } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import { LogoMark } from "./LogoMark";
 import { site } from "@/content/site";
 
-/** Single clean editorial header; sticky on tablet and desktop, compact on phones. */
+/** Single-row sticky header on desktop and mobile, with a clean drawer below md. */
 export function SiteHeader({ pathname }: { pathname: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="border-b border-rule bg-paper/95 backdrop-blur-sm md:sticky md:top-0 md:z-40">
-      <div className="gm-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 md:gap-x-6">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md">
+      <div className="gm-container flex h-[64px] items-center justify-between gap-4 md:h-[72px] md:gap-6">
         <Link
           href="/"
+          onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center gap-2.5 no-underline hover:no-underline md:gap-3"
         >
           <LogoMark size={36} />
           <span className="leading-none">
-            <span className="block font-display text-[18.5px] font-medium tracking-[-0.02em] whitespace-nowrap text-ink md:text-[20px]">
+            <span className="block font-display text-[19px] font-medium tracking-[-0.025em] whitespace-nowrap text-ink md:text-[21px]">
               Growing Minds
             </span>
-            <span className="mt-0.5 block font-mono text-[9px] font-medium tracking-[0.26em] text-muted uppercase">
+            <span className="mt-0.5 block text-[10px] font-bold tracking-[0.22em] text-muted uppercase">
               Tutoring
             </span>
           </span>
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="order-3 flex w-full flex-wrap items-center gap-x-3.5 gap-y-0 border-t border-rule-soft pt-1 md:order-2 md:w-auto md:gap-x-5 md:border-t-0 md:pt-0"
-        >
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
           {site.nav.map((item) => {
             const active =
               item.href === "/"
@@ -37,42 +40,92 @@ export function SiteHeader({ pathname }: { pathname: string }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`gm-navlink text-[14px] md:text-[15px] ${active ? "gm-navlink-active" : ""}`}
+                className={`gm-navlink ${active ? "gm-navlink-active" : ""}`}
               >
                 {item.label}
               </Link>
             );
           })}
-          {site.pupilArea.enabled && (
-            <Link
-              href="/pupil-area"
-              aria-current={pathname === "/pupil-area" ? "page" : undefined}
-              className={`gm-navlink gap-1.5 text-[14px] md:hidden ${pathname === "/pupil-area" ? "gm-navlink-active" : ""}`}
-            >
-              <UserRound size={14} strokeWidth={1.75} aria-hidden />
-              <span>Pupil area</span>
-            </Link>
-          )}
         </nav>
 
-        <div className="order-2 flex shrink-0 items-center gap-3 md:order-3">
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
           {site.pupilArea.enabled && (
             <Link
               href="/pupil-area"
-              className="hidden min-h-11 items-center gap-1.5 px-2 text-[14.5px] font-medium whitespace-nowrap text-body hover:text-ink md:inline-flex"
+              className="hidden min-h-11 items-center gap-1.5 px-2 text-[14.5px] font-medium whitespace-nowrap text-body hover:text-ink lg:inline-flex"
             >
-              <UserRound size={16} strokeWidth={1.75} aria-hidden />
+              <UserRound size={15} strokeWidth={1.8} aria-hidden />
               <span>Pupil area</span>
             </Link>
           )}
           <Link
             href={site.navCta.href}
-            className="gm-btn gm-btn-primary px-3.5 py-2 text-[14px] md:px-4 md:py-2.5 md:text-[14.5px]"
+            onClick={() => setMenuOpen(false)}
+            className="gm-btn gm-btn-primary min-h-[42px] px-4 py-2 text-[14px] md:min-h-[44px] md:px-5 md:text-[14.5px]"
           >
             {site.navCta.label}
           </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex size-11 items-center justify-center rounded-[8px] border border-rule-strong bg-surface text-ink transition-colors hover:border-ink hover:bg-paper-warm md:hidden"
+          >
+            {menuOpen ? <X size={20} strokeWidth={1.8} /> : <Menu size={20} strokeWidth={1.8} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="border-t border-rule bg-paper px-6 py-4 md:hidden"
+        >
+          <ul className="m-0 list-none divide-y divide-rule-soft p-0">
+            {site.nav.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-12 items-center justify-between text-[16px] no-underline hover:no-underline ${
+                      active ? "font-semibold text-accent-text" : "font-medium text-ink"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active && <span className="size-1.5 rounded-full bg-accent" aria-hidden />}
+                  </Link>
+                </li>
+              );
+            })}
+            {site.pupilArea.enabled && (
+              <li>
+                <Link
+                  href="/pupil-area"
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={pathname === "/pupil-area" ? "page" : undefined}
+                  className={`flex min-h-12 items-center gap-2 text-[16px] no-underline hover:no-underline ${
+                    pathname === "/pupil-area"
+                      ? "font-semibold text-accent-text"
+                      : "font-medium text-body"
+                  }`}
+                >
+                  <UserRound size={16} strokeWidth={1.8} aria-hidden />
+                  <span>Pupil area</span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

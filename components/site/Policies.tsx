@@ -69,11 +69,11 @@ function PolicyDoc({
 }) {
   return (
     <>
-      <p className="mt-0 mb-6 font-mono text-[12.5px] text-muted">
+      <p className="mt-0 mb-6 text-[13.5px] font-medium text-muted">
         Last updated {doc.updated}
       </p>
 
-      <nav aria-label="On this page" className="gm-card-linen mb-10 p-5">
+      <nav aria-label="On this page" className="gm-card-linen mb-10 p-6">
         <p className="gm-eyebrow mt-0 mb-3">On this page</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           {doc.sections.map((s) => (
@@ -90,12 +90,8 @@ function PolicyDoc({
 
       <div className="min-w-0 divide-y divide-rule border-t border-rule">
         {doc.sections.map((s) => (
-          <div
-            key={s.h}
-            id={slugify(s.h)}
-            className="scroll-mt-28 py-6"
-          >
-            <h2 className="mb-2.5 text-[23px]">{s.h}</h2>
+          <div key={s.h} id={slugify(s.h)} className="scroll-mt-28 py-6">
+            <h2 className="mb-2.5 text-[24px]">{s.h}</h2>
             <p className="m-0 max-w-[66ch] text-[16.5px] leading-[1.75] text-body-dark">
               {s.p}
             </p>

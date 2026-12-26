@@ -14,31 +14,41 @@ export const metadata: Metadata = {
 
 export default function CostsPage() {
   const sessionTiers = site.pricing.slice(0, 3);
-  const additionalTiers = site.pricing.slice(3);
+  const blockTier = site.pricing[3];
+  const chatTier = site.pricing[4];
 
   return (
     <>
       <PageIntro kicker="45 minute sessions" title="Costs" lead={site.costs.lead}>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {sessionTiers.map((p) => (
-            <PriceCard key={p.label} tier={p} ctaHref={site.blockQuoteHref} />
+            <PriceCard
+              key={p.label}
+              tier={p}
+              tone="paper"
+              unit="/ 45 min"
+              ctaHref={site.blockQuoteHref}
+            />
           ))}
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {additionalTiers.map((p) => (
-            <PriceCard key={p.label} tier={p} ctaHref={site.blockQuoteHref} />
-          ))}
+          {blockTier && (
+            <PriceCard tier={blockTier} tone="dark" ctaHref={site.blockQuoteHref} />
+          )}
+          {chatTier && (
+            <PriceCard tier={chatTier} tone="warm" ctaHref="/contact" />
+          )}
         </div>
       </PageIntro>
 
       <Section tone="sage">
-        <p className="gm-eyebrow mt-0 mb-6">Practical details</p>
+        <p className="gm-eyebrow mt-0 mb-7">Practical details</p>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {site.policies.map((pol) => (
-            <div key={pol.title} className="border-t border-ink/25 pt-5">
-              <h2 className="mb-2.5 text-[23px]">{pol.title}</h2>
-              <p className="m-0 text-[15.5px] leading-[1.65] text-body-dark">{pol.body}</p>
+            <div key={pol.title} className="border-t-2 border-ink/20 pt-5">
+              <h2 className="mb-2.5 text-[24px]">{pol.title}</h2>
+              <p className="m-0 text-[15.5px] leading-[1.68] text-body-dark">{pol.body}</p>
             </div>
           ))}
         </div>

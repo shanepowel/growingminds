@@ -60,9 +60,7 @@ export default async function ContactPage({
                 className="shrink-0 rounded-[8px] border border-white/25 object-cover"
               />
               <div>
-                <p className="m-0 font-mono text-[11px] tracking-[0.12em] text-ochre-soft uppercase">
-                  Direct contact
-                </p>
+                <p className="gm-eyebrow-dark m-0">Direct contact</p>
                 <h2 className="mt-1 text-[23px] text-white">Or reach me directly</h2>
               </div>
             </div>

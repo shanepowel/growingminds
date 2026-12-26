@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -7,25 +7,19 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StatusBanner } from "@/components/StatusBanner";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 
-const newsreader = Newsreader({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const ibmMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-mono",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -54,9 +48,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-GB">
-      <body
-        className={`${newsreader.variable} ${dmSans.variable} ${ibmMono.variable}`}
-      >
+      <body className={`${fraunces.variable} ${jakarta.variable}`}>
         <HeaderBar />
         <StatusBanner />
         <main>{children}</main>

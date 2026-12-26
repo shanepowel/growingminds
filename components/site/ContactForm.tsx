@@ -261,7 +261,7 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
           <button
             type="submit"
             disabled={isPending}
-            className="gm-btn gm-btn-primary disabled:opacity-75"
+            className="gm-btn gm-btn-accent disabled:opacity-75"
           >
             <span>{isPending ? "Sending..." : copy.submit}</span>
           </button>

@@ -22,9 +22,10 @@ type Props = {
   minHeight?: number;
   caption?: string;
   objectPosition?: string;
+  matted?: boolean;
 };
 
-/** Clean editorial framed photograph with crisp rectangular edges. */
+/** Studio-framed editorial photograph with optional bookplate matte backing. */
 export function BlobImage({
   src,
   alt,
@@ -32,6 +33,7 @@ export function BlobImage({
   minHeight = 420,
   caption,
   objectPosition = "center top",
+  matted = false,
 }: Props) {
   if (!SHIPPED.has(src)) {
     return (
@@ -40,14 +42,12 @@ export function BlobImage({
           className="gm-photo-frame grid w-full place-items-center p-6"
           style={{ minHeight }}
         >
-          <span className="max-w-[34ch] text-center font-mono text-xs leading-relaxed text-muted">
+          <span className="max-w-[34ch] text-center text-[13.5px] leading-relaxed text-muted">
             {alt}
           </span>
         </div>
         {caption && (
-          <figcaption className="mt-2.5 font-mono text-[12px] text-muted">
-            {caption}
-          </figcaption>
+          <figcaption className="mt-3 text-[13px] text-muted">{caption}</figcaption>
         )}
       </figure>
     );
@@ -55,19 +55,27 @@ export function BlobImage({
 
   return (
     <figure className="m-0">
-      <div className="gm-photo-frame w-full" style={{ minHeight }}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 540px"
-          style={{ objectFit: "cover", objectPosition }}
-        />
+      <div className={matted ? "relative pb-2.5 pr-2.5" : ""}>
+        {matted && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[12px] border border-rule bg-paper-warm"
+          />
+        )}
+        <div className="gm-photo-frame relative w-full" style={{ minHeight }}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, 560px"
+            style={{ objectFit: "cover", objectPosition }}
+          />
+        </div>
       </div>
       {caption && (
-        <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-t border-rule pt-2 font-mono text-[11.5px] tracking-[0.04em] text-muted">
-          <span>{caption}</span>
+        <figcaption className="mt-3.5 text-[13px] font-medium tracking-[0.01em] text-muted">
+          {caption}
         </figcaption>
       )}
     </figure>

@@ -1,69 +1,79 @@
 /* ================================================================
-   Growing Minds Tutoring - Editorial Design System
-   Tailwind v4. Warm cotton paper, chalkboard forest ink, warm ochre
-   pencil accent, hairline rules and crisp bookish typography.
+   Growing Minds Tutoring - Sunlit British Schoolbook Design System
+   Tailwind v4. Archival ivory paper, deep chalkboard botanical green,
+   warm terracotta accent, desk-book subject spines, Fraunces + Plus
+   Jakarta Sans typography.
    ================================================================ */
 
 @import "tailwindcss";
 
 @theme {
-  /* --- paper and linen surfaces --- */
-  --color-paper:       #F9F7F2; /* primary unbleached cotton ground  */
-  --color-paper-warm:  #F1EDE4; /* warm linen bands and footer       */
-  --color-surface:     #FFFFFF; /* form panels and crisp inlays      */
+  /* --- archival paper and warm cream surfaces --- */
+  --color-paper:       #FCFBF7; /* primary sunlit book paper         */
+  --color-paper-warm:  #F4EFE4; /* warm cream exercise-book bands    */
+  --color-surface:     #FFFFFF; /* pure card and form surfaces       */
 
-  /* --- forest green ink (brand) --- */
-  --color-ink:         #163826; /* headings, primary CTA, deep panel */
-  --color-ink-deep:    #0F281B; /* hover on ink surfaces             */
-  --color-green:       #23533A; /* links, accents, selected controls */
-  --color-green-mid:   #2C6245; /* secondary green accent            */
-  --color-sage:        #D7E3D9; /* light ink-on-dark buttons         */
-  --color-sage-pale:   #EDF2EC; /* subtle green tint (consent, active)*/
-  --color-sage-line:   #C5D3C7; /* borders on green-tinted surfaces  */
+  /* --- deep botanical chalkboard green (brand anchor) --- */
+  --color-ink:         #133128; /* headings, dark bands, deep ink    */
+  --color-ink-deep:    #0E251E; /* grounded footer and dark hover    */
+  --color-green:       #1E5442; /* links, accents, active indicators */
+  --color-green-mid:   #286852; /* hover state on botanical green    */
+  --color-sage:        #D6E4DD; /* subtle dark-surface highlight     */
+  --color-sage-pale:   #EBF3EE; /* reassuring safeguarding callout   */
+  --color-sage-line:   #C5D8CD; /* botanical border hairline         */
 
-  /* --- warm pencil ochre accent (echoes Sam's logo pencil) --- */
-  --color-ochre:       #9A551B; /* AA-safe warm ochre text/labels    */
-  --color-ochre-soft:  #E5CEAE; /* subtle warm border/accent rule    */
-  --color-ochre-pale:  #F7EFE2; /* quiet warm callout ground         */
+  /* --- warm terracotta school-brick accent (human focal warmth) --- */
+  --color-accent:       #B84725; /* AA-safe primary warm CTA (5.4:1)  */
+  --color-accent-hover: #9C391B; /* primary warm CTA hover            */
+  --color-accent-text:  #A13A1B; /* high-contrast text kicker (6.7:1) */
+  --color-accent-soft:  #F2C2A4; /* warm apricot accent on dark green */
+  --color-accent-pale:  #FCF1E9; /* warm sunlit highlight card        */
+
+  /* --- desk-book subject spines (matched to Sam's KS1 books) --- */
+  --color-book-maths:       #2A5E7E; /* Oxford notebook blue          */
+  --color-book-reading:     #C58B1E; /* Marigold honey yellow         */
+  --color-book-phonics:     #2F6F49; /* Meadow book green             */
+  --color-book-handwriting: #B84B3E; /* Terracotta berry              */
+  --color-book-writing:     #5C4B78; /* Plum exercise-book ink        */
 
   /* --- text --- */
-  --color-body-dark:   #252E28; /* primary reading prose             */
-  --color-body:        #3E4842; /* secondary copy and descriptions   */
-  --color-muted:       #5C6760; /* captions, metadata, legal         */
-  --color-on-dark:     #D5E2D8; /* body copy on --color-ink          */
-  --color-danger:      #A82820; /* form validation errors            */
+  --color-body-dark:   #1F2B26; /* primary reading prose             */
+  --color-body:        #43504A; /* secondary descriptions            */
+  --color-muted:       #626F69; /* captions, metadata, legal (5.0:1) */
+  --color-on-dark:     #D5E3DD; /* body copy on --color-ink          */
+  --color-danger:      #A8261E; /* form validation errors            */
   --color-warn:        #E8BA4A; /* status banner                     */
 
   /* --- hairline rules --- */
-  --color-rule:        #DDD7CB; /* primary editorial hairline        */
-  --color-rule-soft:   #E8E3D8; /* subtle inner divider              */
-  --color-rule-strong: #C6BEB0; /* hover and active border           */
+  --color-rule:        #E3DCCE; /* primary warm editorial rule       */
+  --color-rule-soft:   #EDE7DC; /* quiet inner hairline              */
+  --color-rule-strong: #C9C0B0; /* interactive control border        */
 
   /* --- typography (bound via next/font in app/layout.tsx) --- */
-  --font-display: var(--font-newsreader, "Newsreader"), Georgia, serif;
-  --font-body:    var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
-  --font-mono:    var(--font-ibm-mono, "IBM Plex Mono"), ui-monospace, monospace;
+  --font-display: var(--font-fraunces, "Fraunces"), Georgia, serif;
+  --font-body:    var(--font-jakarta, "Plus Jakarta Sans"), system-ui, sans-serif;
 
   /* --- type scale (clamped, mobile first) --- */
-  --text-h1:      clamp(38px, 5vw, 62px);
-  --text-h1-page: clamp(34px, 4.4vw, 52px);
-  --text-h2:      clamp(26px, 3.2vw, 36px);
-  --text-h3:      22px;
+  --text-h1:      clamp(40px, 5.2vw, 66px);
+  --text-h1-page: clamp(34px, 4.4vw, 54px);
+  --text-h2:      clamp(27px, 3.2vw, 38px);
+  --text-h3:      23px;
   --text-lead:    18.5px;
   --text-body:    16.5px;
   --text-small:   14.5px;
-  --text-meta:    12px;
+  --text-meta:    11.5px;
 
   /* --- layout rhythm --- */
-  --space-section:    76px;
-  --container:        1160px;
+  --space-section:    84px;
+  --container:        1180px;
   --container-narrow: 920px;
   --gutter:           24px;
 
-  /* --- architectural radii --- */
-  --radius-frame:   8px;
-  --radius-control: 6px;
-  --radius-sm:      4px;
+  /* --- refined radii --- */
+  --radius-panel:   14px;
+  --radius-frame:   12px;
+  --radius-control: 8px;
+  --radius-sm:      5px;
 }
 
 @layer base {
@@ -83,17 +93,21 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "opsz" 72;
     font-weight: 500;
     color: var(--color-ink);
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
     text-wrap: pretty;
     margin: 0;
   }
 
-  h1 { font-size: var(--text-h1); }
+  h1 {
+    font-size: var(--text-h1);
+    letter-spacing: -0.03em;
+  }
   h2 { font-size: var(--text-h2); }
-  h3 { font-size: var(--text-h3); line-height: 1.2; }
+  h3 { font-size: var(--text-h3); line-height: 1.18; }
 
   a {
     color: var(--color-green);
@@ -109,7 +123,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--color-green);
+    outline: 2.5px solid var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -146,7 +160,7 @@
 
   @media (max-width: 640px) {
     .gm-section {
-      padding-block: 52px;
+      padding-block: 56px;
     }
   }
 
@@ -160,56 +174,65 @@
     color: var(--color-on-dark);
   }
 
-  /* quiet mono structural label */
+  /* crisp tracked small-caps section kicker (no monospace) */
   .gm-eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: var(--text-meta);
-    font-weight: 500;
-    letter-spacing: 0.11em;
+    font-weight: 700;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--color-ochre);
+    color: var(--color-accent-text);
   }
 
-  /* italic editorial note (replaces cursive script) */
-  .gm-editorial-note {
+  .gm-eyebrow-dark {
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+  }
+
+  /* warm Fraunces italic chapter numeral (replaces cold monospace 01/02) */
+  .gm-numeral {
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 1.35;
-    color: var(--color-ochre);
+    font-variation-settings: "SOFT" 70, "opsz" 36;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
   .gm-lead {
     font-size: var(--text-lead);
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--color-body);
     max-width: 54ch;
   }
 
-  /* tactile rectangular buttons: 44px minimum target */
+  /* tactile buttons: 44px minimum target, crisp transitions */
   .gm-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 44px;
+    min-height: 46px;
     padding: 11px 22px;
     border-radius: var(--radius-control);
     font-weight: 600;
-    font-size: 15.5px;
+    font-size: 15px;
     line-height: 1.2;
     cursor: pointer;
     border: 1.5px solid transparent;
-    transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1),
-                border-color 160ms cubic-bezier(0.2, 0, 0, 1),
-                color 160ms cubic-bezier(0.2, 0, 0, 1);
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .gm-btn:hover {
     text-decoration: none;
   }
 
+  /* deep chalkboard green primary */
   .gm-btn-primary {
     background: var(--color-ink);
     border-color: var(--color-ink);
@@ -222,8 +245,21 @@
     color: #FFFFFF;
   }
 
+  /* warm terracotta focal CTA (hero, closing CTA, form submit) */
+  .gm-btn-accent {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #FFFFFF;
+  }
+
+  .gm-btn-accent:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: #FFFFFF;
+  }
+
   .gm-btn-secondary {
-    background: transparent;
+    background: var(--color-surface);
     color: var(--color-ink);
     border-color: var(--color-rule-strong);
   }
@@ -248,28 +284,28 @@
 
   .gm-btn-on-dark-outline {
     background: transparent;
-    border-color: rgba(213, 226, 216, 0.4);
+    border-color: rgba(213, 227, 221, 0.38);
     color: #FFFFFF;
   }
 
   .gm-btn-on-dark-outline:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.75);
     color: #FFFFFF;
   }
 
-  /* crisp flat panels: hairline borders, zero drop-shadow slop */
+  /* crisp architectural panels */
   .gm-card {
     background: var(--color-surface);
     border: 1px solid var(--color-rule);
-    border-radius: var(--radius-frame);
+    border-radius: var(--radius-panel);
     padding: 28px;
   }
 
   .gm-card-linen {
     background: var(--color-paper-warm);
     border: 1px solid var(--color-rule);
-    border-radius: var(--radius-frame);
+    border-radius: var(--radius-panel);
     padding: 28px;
   }
 
@@ -277,13 +313,13 @@
     background: var(--color-ink);
     color: #FFFFFF;
     border: 1px solid var(--color-ink);
-    border-radius: var(--radius-frame);
-    padding: 30px;
+    border-radius: var(--radius-panel);
+    padding: 32px;
   }
 
   .gm-card-link {
-    transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1),
-                background-color 160ms cubic-bezier(0.2, 0, 0, 1);
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                background-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .gm-card-link:hover {
@@ -291,7 +327,7 @@
     text-decoration: none;
   }
 
-  /* selectable option tags (form multi-select & subtle area tags) */
+  /* selectable option tags (form multi-select & area chips) */
   .gm-chip {
     display: inline-flex;
     align-items: center;
@@ -311,11 +347,11 @@
 
   span.gm-chip {
     cursor: default;
-    min-height: 32px;
-    padding: 4px 11px;
+    min-height: 34px;
+    padding: 5px 12px;
     border-color: var(--color-rule);
     background: var(--color-surface);
-    color: var(--color-body);
+    color: var(--color-body-dark);
     font-size: 13.5px;
   }
 
@@ -340,7 +376,7 @@
   /* form fields */
   .gm-field {
     width: 100%;
-    padding: 11px 13px;
+    padding: 11px 14px;
     border-radius: var(--radius-control);
     border: 1px solid var(--color-rule-strong);
     background: var(--color-surface);
@@ -351,12 +387,12 @@
   }
 
   .gm-field::placeholder {
-    color: #848E87;
+    color: #828E88;
   }
 
   .gm-field:focus {
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgba(22, 56, 38, 0.12);
+    box-shadow: 0 0 0 3px rgba(19, 49, 40, 0.12);
   }
 
   .gm-field-error {
@@ -376,7 +412,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 6px;
+    padding: 0 4px;
     font-size: 15px;
     font-weight: 500;
     color: var(--color-body);
@@ -394,7 +430,7 @@
   .gm-navlink-active {
     color: var(--color-ink);
     font-weight: 600;
-    border-bottom-color: var(--color-ink);
+    border-bottom-color: var(--color-accent);
   }
 
   /* ruled editorial list row */
@@ -406,7 +442,7 @@
     border-bottom: 1px solid var(--color-rule);
   }
 
-  /* clean editorial image frame (replaces organic blobs) */
+  /* studio-framed editorial photograph */
   .gm-photo-frame {
     position: relative;
     overflow: hidden;

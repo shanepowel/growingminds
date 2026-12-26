@@ -27,7 +27,7 @@ export default function WaterloovillePage() {
                 {page.heading}
               </h1>
               <p className="gm-lead mt-0 mb-7 max-w-[54ch]">{page.intro}</p>
-              <Button href="/contact">
+              <Button href="/contact" variant="accent">
                 <span>{page.cta}</span>
                 <ArrowRight size={16} strokeWidth={2} aria-hidden />
               </Button>
@@ -37,6 +37,7 @@ export default function WaterloovillePage() {
                 src="/brand/waterlooville.webp"
                 alt={page.imageAlt}
                 priority
+                matted
                 minHeight={340}
                 caption="Face to face in Waterlooville, at your home, or online"
               />
@@ -64,14 +65,12 @@ export default function WaterloovillePage() {
         <p className="gm-lead mt-0 mb-7 max-w-[60ch]">{page.optionsNote}</p>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {page.options.map((o) => (
-            <div key={o.title} className="gm-card flex flex-col gap-2">
-              <p className="m-0 font-mono text-[12px] font-medium tracking-[0.08em] text-ochre uppercase">
-                {o.title}
-              </p>
-              <p className="m-0 font-display text-[42px] leading-none font-medium text-ink tabular-nums">
+            <div key={o.title} className="gm-card flex flex-col gap-2 border-t-[3px] border-t-ink">
+              <p className="gm-eyebrow m-0">{o.title}</p>
+              <p className="m-0 font-display text-[44px] leading-none font-medium text-ink tabular-nums">
                 {o.price}
               </p>
-              <p className="mt-2 mb-0 text-[15px] leading-[1.6] text-body">{o.note}</p>
+              <p className="mt-2 mb-0 text-[15px] leading-[1.6] text-body-dark">{o.note}</p>
             </div>
           ))}
         </div>

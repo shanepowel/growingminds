@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { subjectSpine } from "@/lib/subjects";
 import { Section } from "@/components/Section";
 import { PageIntro } from "@/components/PageIntro";
 import { ModeTabs } from "@/components/ModeTabs";
@@ -22,19 +23,23 @@ export default function CurriculumPage() {
         title="Curriculum"
         lead="How a session works, then everything I teach. All of it aligned to the Key Stage 1 national curriculum and to the phonics scheme your child's school follows."
       >
-        <nav aria-label="Jump to subject" className="flex flex-wrap items-center gap-2">
-          <span className="mr-2 font-mono text-[11.5px] tracking-[0.1em] text-muted uppercase">
-            Subjects:
+        <nav aria-label="Jump to subject" className="flex flex-wrap items-center gap-2.5">
+          <span className="mr-1 text-[12px] font-bold tracking-[0.12em] text-muted uppercase">
+            Jump to:
           </span>
-          {site.subjects.map((s) => (
-            <a
-              key={s.slug}
-              href={`#${s.slug}`}
-              className="inline-flex min-h-10 items-center rounded-[6px] border border-rule-strong bg-surface px-3.5 py-1.5 text-[14.5px] font-medium text-ink transition-colors hover:border-ink hover:bg-paper-warm hover:no-underline"
-            >
-              {s.title}
-            </a>
-          ))}
+          {site.subjects.map((s) => {
+            const spine = subjectSpine(s.slug);
+            return (
+              <a
+                key={s.slug}
+                href={`#${s.slug}`}
+                className="inline-flex min-h-10 items-center gap-2 rounded-[8px] border border-rule-strong bg-surface px-3.5 py-1.5 text-[14.5px] font-medium text-ink transition-colors hover:border-ink hover:bg-paper-warm hover:no-underline"
+              >
+                <span className={`size-2 rounded-full ${spine.dot}`} aria-hidden />
+                <span>{s.title}</span>
+              </a>
+            );
+          })}
         </nav>
       </PageIntro>
 
@@ -73,8 +78,8 @@ export default function CurriculumPage() {
           ))}
         </div>
 
-        <div className="mt-8 border-l-2 border-ink bg-paper-warm px-6 py-6 md:px-8">
-          <p className="mt-0 mb-2 font-display text-[22px] italic text-ink">
+        <div className="mt-8 rounded-[12px] border border-rule bg-paper-warm px-6 py-7 md:px-8">
+          <p className="mt-0 mb-2 font-display text-[24px] italic text-ink">
             Every session is personalised
           </p>
           <p className="m-0 max-w-[64ch] text-[16px] leading-[1.7] text-body-dark">
