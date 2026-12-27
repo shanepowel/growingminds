@@ -2,16 +2,20 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "./Button";
 
 type Price = { label: string; price: string; duration?: string; note: string; cta?: string };
-type Tone = "paper" | "dark" | "warm";
+type Tone = "paper" | "sky" | "meadow" | "butter" | "dark";
 
-function cardToneClass(tone: Tone): string {
+function toneMeta(tone: Tone): { card: string; topBar?: string } {
   switch (tone) {
     case "paper":
-      return "gm-card border-t-[3px] border-t-ink";
+      return { card: "gm-card relative overflow-hidden", topBar: "bg-ink" };
+    case "sky":
+      return { card: "gm-card relative overflow-hidden", topBar: "bg-book-maths" };
+    case "meadow":
+      return { card: "gm-card relative overflow-hidden", topBar: "bg-book-phonics" };
+    case "butter":
+      return { card: "rounded-[18px] border border-butter-line bg-butter p-7" };
     case "dark":
-      return "gm-card-dark";
-    case "warm":
-      return "rounded-[14px] border border-accent/25 bg-accent-pale p-7";
+      return { card: "gm-card-dark" };
     default: {
       const exhaustive: never = tone;
       return exhaustive;
@@ -33,18 +37,22 @@ export function PriceCard({
 }) {
   const worded = tier.price.length > 8;
   const isDark = tone === "dark";
+  const meta = toneMeta(tone);
 
   return (
-    <div className={`${cardToneClass(tone)} flex flex-col justify-between gap-5`}>
+    <div className={`${meta.card} flex flex-col justify-between gap-5`}>
+      {meta.topBar && (
+        <span aria-hidden className={`absolute inset-x-0 top-0 h-[4px] ${meta.topBar}`} />
+      )}
       <div>
         <p className={`${isDark ? "gm-eyebrow-dark" : "gm-eyebrow"} mt-0 mb-3.5`}>
           {tier.label}
         </p>
         <div className="flex flex-wrap items-baseline gap-2">
           <p
-            className={`m-0 font-display font-medium tabular-nums ${
+            className={`m-0 font-display font-semibold tabular-nums ${
               isDark ? "text-white" : "text-ink"
-            } ${worded ? "text-[28px] leading-[1.18]" : "text-[48px] leading-none"}`}
+            } ${worded ? "text-[28px] leading-[1.18]" : "text-[46px] leading-none"}`}
           >
             {tier.price}
           </p>
@@ -69,7 +77,7 @@ export function PriceCard({
       </div>
       {tier.cta && ctaHref && (
         <div className="pt-1">
-          <Button href={ctaHref} variant={isDark ? "onDark" : "secondary"}>
+          <Button href={ctaHref} variant={isDark ? "sun" : "secondary"}>
             <span>{tier.cta}</span>
             <ArrowRight size={15} strokeWidth={2} aria-hidden />
           </Button>

@@ -65,7 +65,8 @@ export default function WaterloovillePage() {
         <p className="gm-lead mt-0 mb-7 max-w-[60ch]">{page.optionsNote}</p>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {page.options.map((o) => (
-            <div key={o.title} className="gm-card flex flex-col gap-2 border-t-[3px] border-t-ink">
+            <div key={o.title} className="gm-card relative flex flex-col gap-2 overflow-hidden">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] bg-green" />
               <p className="gm-eyebrow m-0">{o.title}</p>
               <p className="m-0 font-display text-[44px] leading-none font-medium text-ink tabular-nums">
                 {o.price}
@@ -99,7 +100,7 @@ export default function WaterloovillePage() {
       </Section>
 
       {publishedTestimonials().length > 0 && (
-        <Section tone="sage">
+        <Section tone="butter">
           <Testimonials />
         </Section>
       )}

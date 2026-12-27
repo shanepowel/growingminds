@@ -36,7 +36,7 @@ export default function AboutPage() {
             <h1 className="mb-3" style={{ fontSize: "var(--text-h1-page)" }}>
               {site.tutor.role}
             </h1>
-            <p className="mt-0 mb-7 font-display text-[21px] italic text-accent-text">
+            <p className="gm-serif mt-0 mb-7 text-[26px] leading-snug italic text-green">
               Over {site.tutor.yearsExperience} years in Key Stage 1, based in Waterlooville
             </p>
             {site.tutor.bio.map((para, i) => (
@@ -81,14 +81,14 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section narrow>
+      <Section tone="butter" narrow>
         <p className="gm-eyebrow mt-0 mb-2">In my own words</p>
         <h2 className="mb-6">Why I tutor</h2>
-        <div className="border-l-2 border-accent pl-6 md:pl-8">
+        <div className="border-l-2 border-green pl-6 md:pl-8">
           <p className="m-0 max-w-[64ch] text-[17.5px] leading-[1.8] text-body-dark">
             {site.tutor.whyITutor}
           </p>
-          <p className="mt-6 mb-0 font-display text-[22px] italic text-ink">
+          <p className="gm-serif mt-6 mb-0 text-[27px] italic text-ink">
             {site.brand.tagline}
           </p>
         </div>

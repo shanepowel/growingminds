@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -7,12 +11,19 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StatusBanner } from "@/components/StatusBanner";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -48,7 +59,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-GB">
-      <body className={`${fraunces.variable} ${jakarta.variable}`}>
+      <body
+        className={`${bricolage.variable} ${instrumentSerif.variable} ${jakarta.variable}`}
+      >
         <HeaderBar />
         <StatusBanner />
         <main>{children}</main>

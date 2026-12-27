@@ -78,8 +78,8 @@ export default function CurriculumPage() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-[12px] border border-rule bg-paper-warm px-6 py-7 md:px-8">
-          <p className="mt-0 mb-2 font-display text-[24px] italic text-ink">
+        <div className="mt-8 rounded-[16px] border border-butter-line bg-butter px-6 py-7 md:px-8">
+          <p className="gm-serif mt-0 mb-2 text-[30px] italic text-ink">
             Every session is personalised
           </p>
           <p className="m-0 max-w-[64ch] text-[16px] leading-[1.7] text-body-dark">

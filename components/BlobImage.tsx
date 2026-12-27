@@ -25,7 +25,7 @@ type Props = {
   matted?: boolean;
 };
 
-/** Studio-framed editorial photograph with optional bookplate matte backing. */
+/** Clean gallery-framed editorial photograph. */
 export function BlobImage({
   src,
   alt,
@@ -33,7 +33,6 @@ export function BlobImage({
   minHeight = 420,
   caption,
   objectPosition = "center top",
-  matted = false,
 }: Props) {
   if (!SHIPPED.has(src)) {
     return (
@@ -55,26 +54,18 @@ export function BlobImage({
 
   return (
     <figure className="m-0">
-      <div className={matted ? "relative pb-2.5 pr-2.5" : ""}>
-        {matted && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[12px] border border-rule bg-paper-warm"
-          />
-        )}
-        <div className="gm-photo-frame relative w-full" style={{ minHeight }}>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes="(max-width: 768px) 100vw, 560px"
-            style={{ objectFit: "cover", objectPosition }}
-          />
-        </div>
+      <div className="gm-photo-frame relative w-full" style={{ minHeight }}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 560px"
+          style={{ objectFit: "cover", objectPosition }}
+        />
       </div>
       {caption && (
-        <figcaption className="mt-3.5 text-[13px] font-medium tracking-[0.01em] text-muted">
+        <figcaption className="mt-3 text-[13px] font-medium text-muted">
           {caption}
         </figcaption>
       )}

@@ -1,23 +1,29 @@
+import { Check } from "lucide-react";
 import { site } from "@/content/site";
 
-/** Full-bleed deep chalkboard green credentials ledger directly under the hero. */
+/** Quiet gallery-white credentials strip directly below the hero. */
 export function TrustBar() {
   return (
-    <section className="bg-ink text-on-dark">
+    <section className="border-y border-rule bg-surface">
       <div className="gm-container">
-        <div className="grid grid-cols-1 divide-y divide-white/12 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {site.trust.map((t, i) => (
+        <div className="grid grid-cols-1 divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
+          {site.trust.map((t) => (
             <div
               key={t.title}
-              className="py-7 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0"
+              className="flex items-start gap-3.5 py-6 md:px-7 md:py-7 md:first:pl-0 md:last:pr-0"
             >
-              <p className="gm-numeral mt-0 mb-2 text-[17px] text-accent-soft">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-0 mb-2 font-display text-[22px] font-medium leading-snug text-white">
-                {t.title}
-              </p>
-              <p className="m-0 text-[14.5px] leading-[1.65] text-on-dark/90">{t.body}</p>
+              <span
+                aria-hidden
+                className="mt-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-sage-pale text-green"
+              >
+                <Check size={12} strokeWidth={2.75} />
+              </span>
+              <div className="min-w-0">
+                <p className="mt-0 mb-1 font-display text-[17.5px] font-semibold leading-snug text-ink">
+                  {t.title}
+                </p>
+                <p className="m-0 text-[14.5px] leading-[1.6] text-body">{t.body}</p>
+              </div>
             </div>
           ))}
         </div>

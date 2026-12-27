@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/costs" },
 };
 
+const SESSION_TONES = ["sky", "meadow", "paper"] as const;
+
 export default function CostsPage() {
   const sessionTiers = site.pricing.slice(0, 3);
   const blockTier = site.pricing[3];
@@ -21,11 +23,11 @@ export default function CostsPage() {
     <>
       <PageIntro kicker="45 minute sessions" title="Costs" lead={site.costs.lead}>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {sessionTiers.map((p) => (
+          {sessionTiers.map((p, i) => (
             <PriceCard
               key={p.label}
               tier={p}
-              tone="paper"
+              tone={SESSION_TONES[i] ?? "paper"}
               unit="/ 45 min"
               ctaHref={site.blockQuoteHref}
             />
@@ -37,7 +39,7 @@ export default function CostsPage() {
             <PriceCard tier={blockTier} tone="dark" ctaHref={site.blockQuoteHref} />
           )}
           {chatTier && (
-            <PriceCard tier={chatTier} tone="warm" ctaHref="/contact" />
+            <PriceCard tier={chatTier} tone="butter" ctaHref="/contact" />
           )}
         </div>
       </PageIntro>
@@ -46,8 +48,8 @@ export default function CostsPage() {
         <p className="gm-eyebrow mt-0 mb-7">Practical details</p>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {site.policies.map((pol) => (
-            <div key={pol.title} className="border-t-2 border-ink/20 pt-5">
-              <h2 className="mb-2.5 text-[24px]">{pol.title}</h2>
+            <div key={pol.title} className="border-t-2 border-ink/15 pt-5">
+              <h2 className="mb-2.5 text-[23px]">{pol.title}</h2>
               <p className="m-0 text-[15.5px] leading-[1.68] text-body-dark">{pol.body}</p>
             </div>
           ))}
