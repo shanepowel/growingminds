@@ -35,6 +35,18 @@ export default async function ContactPage({
         "Use the short form below, or email me, or message me on Facebook or Instagram if that is easier.",
       )}
     >
+      <h2 className="mb-4 text-[22px]">{site.booking.nextHeading}</h2>
+      <ol className="mb-10 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+        {site.booking.nextSteps.map((step, i) => (
+          <li key={step} className="rounded-[14px] border border-rule bg-surface px-5 py-4">
+            <p className="gm-numeral mt-0 mb-1.5 text-[16px] text-accent-text">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <p className="m-0 text-[15px] leading-[1.6] text-body-dark">{step}</p>
+          </li>
+        ))}
+      </ol>
+
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           {paused ? (
@@ -55,6 +67,21 @@ export default async function ContactPage({
         </div>
 
         <div className="grid gap-6 lg:col-span-5">
+          <div className="gm-card">
+            <p className="gm-eyebrow mt-0 mb-2">{site.booking.chatEyebrow}</p>
+            <h2 className="mb-3 text-[22px]">{site.booking.chatHeading}</h2>
+            <ul className="m-0 list-none space-y-3 p-0">
+              {site.booking.chatPoints.map((point) => (
+                <li
+                  key={point}
+                  className="border-t border-rule pt-3 text-[15px] leading-[1.6] text-body-dark first:border-t-0 first:pt-0"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="gm-card-dark">
             <div className="mb-6 flex items-center gap-4">
               <Image
