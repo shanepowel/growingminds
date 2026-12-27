@@ -7,6 +7,7 @@ import { TrustBar } from "@/components/TrustBar";
 import { Section } from "@/components/Section";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Button } from "@/components/Button";
+import { BlobImage } from "@/components/BlobImage";
 import { CtaBand } from "@/components/CtaBand";
 import { StepList } from "@/components/StepList";
 import { Testimonials, publishedTestimonials } from "@/components/site/Testimonials";
@@ -70,7 +71,7 @@ export default function HomePage() {
             return (
               <Link
                 key={s.slug}
-                href={`/curriculum#${s.slug}`}
+                href={`/contact?subject=${s.slug}`}
                 className={`group relative flex min-h-[218px] flex-col overflow-hidden rounded-[18px] border p-6 pl-7 text-inherit no-underline transition-colors hover:no-underline ${book.cover} ${book.border}`}
               >
                 <span
@@ -87,7 +88,7 @@ export default function HomePage() {
                 <span
                   className={`mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold ${book.accentText}`}
                 >
-                  <span>Read more</span>
+                  <span>Ask about {s.title}</span>
                   <ArrowRight
                     size={14}
                     strokeWidth={2}
@@ -154,10 +155,32 @@ export default function HomePage() {
       </Section>
 
       <Section>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <BlobImage
+              src={site.space.image}
+              alt={site.space.imageAlt}
+              minHeight={340}
+              caption={site.space.caption}
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <Eyebrow>{site.space.eyebrow}</Eyebrow>
+            <h2 className="mb-3">{site.space.heading}</h2>
+            <p className="gm-lead mt-0 mb-7 max-w-[54ch]">{site.space.body}</p>
+            <Button href={site.space.href} variant="secondary">
+              <span>{site.space.cta}</span>
+              <ArrowRight size={15} strokeWidth={2} aria-hidden />
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="sage">
         <p className="gm-eyebrow mt-0 mb-2">First steps</p>
         <h2 className="mb-3">How we get started</h2>
         <p className="gm-lead mt-0 mb-10 max-w-[58ch]">
-          Four steps, no paperwork, nothing to sign.
+          {site.gettingStartedLead}
         </p>
         <StepList />
       </Section>

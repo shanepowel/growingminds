@@ -46,6 +46,28 @@ export default function WaterloovillePage() {
         </div>
       </section>
 
+      <Section>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <BlobImage
+              src={site.space.image}
+              alt={site.space.imageAlt}
+              minHeight={320}
+              caption={site.space.caption}
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <p className="gm-eyebrow mt-0 mb-2">{site.space.eyebrow}</p>
+            <h2 className="mb-3">{site.space.heading}</h2>
+            <p className="gm-lead mt-0 mb-7 max-w-[54ch]">{site.space.body}</p>
+            <Button href={site.space.href} variant="secondary">
+              <span>{site.space.cta}</span>
+              <ArrowRight size={15} strokeWidth={2} aria-hidden />
+            </Button>
+          </div>
+        </div>
+      </Section>
+
       <Section tone="sage">
         <div className="mb-12 border-b border-rule pb-10">
           <p className="gm-eyebrow mt-0 mb-2">Local coverage</p>

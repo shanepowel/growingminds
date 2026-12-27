@@ -133,7 +133,7 @@ export const site = {
       title: "Maths",
       icon: "plus",
       blurb: "Number, place value and the methods their school uses.",
-      long: "Most KS1 maths worries stem from shaky number sense. We break down key concepts and use practical resources to ensure your child understands and embeds these concepts before moving on to written methods.",
+      long: "Most KS1 maths worries start with shaky number sense. We use cubes, cards and other practical resources so your child understands the idea before we write it down.",
       outcomes: [
         "Counting, place value and number bonds to 10 and 20",
         "Addition and subtraction, including the missing number puzzles that catch children out",
@@ -142,7 +142,7 @@ export const site = {
         "Word problems, and how to work out what is actually being asked",
       ],
       session: [
-        "We will start with a ten minute warm-up game focusing on previous learning, then move on to a practical activity using a range of resources to support your child's understanding. Finally, we will apply any new learning from the session to a slightly more independent task, with one-to-one support, so your child feels a sense of success and achievement.",
+        "A short warm-up game, then a practical activity with cubes, cards or counters. We finish with a slightly more independent task, so your child leaves feeling they can do it.",
       ],
     },
     {
@@ -159,7 +159,7 @@ export const site = {
         "Building the habit of choosing to read",
       ],
       session: [
-        "We will discuss key features of the book, such as the title and pictures, which will support your child's understanding. We will then review any recurring sounds they are likely to see in the text, to support independent decoding. I will support your child with decoding any tricky words and help them break words down into manageable segments. Throughout the reading session, we will chat about the book so I can assess their understanding of the text in a fun and informal way.",
+        "We look at the title and pictures, recap the sounds they are likely to meet, then read together. I help them break tricky words down, and we chat about the story so reading stays enjoyable.",
       ],
     },
     {
@@ -210,9 +210,8 @@ export const site = {
         "Rereading and improving their own work",
       ],
       session: [
-        "Each session will be tailored to your child's needs, interests and learning goals. We will usually begin with a short warm-up activity to build confidence and revisit previous learning.",
-        "We will then focus on a specific writing skill, such as developing ideas, organising writing, choosing effective vocabulary, improving sentence structure, using punctuation or checking work. I will model the skill clearly before guiding your child through practical activities and writing tasks.",
-        "There will be plenty of opportunities for your child to share ideas, ask questions and practise independently, with support and encouragement throughout. We may use games, discussion, pictures, planning activities and creative prompts to keep sessions engaging.",
+        "A short warm-up to get ideas flowing, then one writing skill: a sentence, a spelling pattern, or getting a story started.",
+        "I show the skill first, then we try it together with pictures, talk or a game. Your child always leaves with something they have written and can feel pleased about.",
       ],
     },
   ],
@@ -227,10 +226,9 @@ export const site = {
       short: "A shared whiteboard, a tablet or laptop, and 45 focused minutes.",
       heading: "How does an online session work?",
       body: [
-        "Online sessions take place using a secure video call, allowing your child to learn from home in a comfortable and familiar environment.",
-        "Before the session, I will send you the joining details and any resources your child may need. Your child will need a suitable device, a reliable internet connection, and a quiet space where they can work without distractions.",
-        "During the session, we may use screen sharing, interactive activities, digital whiteboards and online resources to make learning engaging and effective. Sessions are tailored to your child's needs, interests and learning goals, with regular opportunities for discussion, questions and feedback.",
-        "At the end of each session, I will briefly review what we have covered and explain any suggested activities or next steps.",
+        "We meet on a secure video call, from your home. Your child needs a tablet, laptop or computer with a camera and microphone, a reliable connection, and a quiet place to sit.",
+        "Before the first session I send the joining details and anything we will need. We use a shared whiteboard, games and short activities, with plenty of talking. If your child needs a movement break, we take one.",
+        "At the end I tell you what we covered and anything worth a few minutes of practice.",
       ],
       image: "/brand/whiteboard-task.webp",
       imageAlt: "Illustration of a completed maths task, 7 + 3 = 10, on the shared whiteboard",
@@ -242,10 +240,9 @@ export const site = {
       short: "A calm, quiet and safe learning environment for your child to learn in. Off street parking is available.",
       heading: "At my home in Waterlooville",
       body: [
-        "Sessions take place in a comfortable, quiet and welcoming space at my home, providing your child with a focused environment for learning.",
-        "Before the first session, I will discuss your child's needs, learning goals and any relevant information that may help me plan effectively. I will provide the necessary resources and equipment, although your child may wish to bring any schoolwork, books or stationery that would be useful.",
-        "During each session, we may use a range of activities, resources and practical approaches to make learning engaging and effective. Sessions are tailored to your child's individual needs, interests and learning goals, with regular opportunities for discussion, questions and feedback.",
-        "At the end of each session, I will briefly review what we have covered and explain any suggested activities or next steps.",
+        "We work at my desk in Waterlooville. It is quiet, the books and resources are ready, and there is off street parking. You are welcome to stay.",
+        "Before the first session we talk about what would help. I provide the books, cubes and cards. School books are welcome if you want to bring them.",
+        "Sessions are calm and practical, matched to the methods your child's school uses. At the end I tell you what we covered.",
       ],
       image: "/brand/tutoring-space.webp",
       imageAlt: "Phonics, Early Reading, Maths and Handwriting books, a tablet and an Aa Bb notebook on Sam's desk",
@@ -257,16 +254,17 @@ export const site = {
       short: "I will bring all the learning resources needed for a fun and engaging tutoring session in the comfort of your own home.",
       heading: "At your home",
       body: [
-        "Sessions will take place in a comfortable, quiet and welcoming space in your home, providing your child with a focused environment for learning.",
-        "Before the first session, I will discuss your child's needs, learning goals and any relevant information that may help me plan effectively. I will bring the necessary resources and equipment, although it may be helpful for your child to have any relevant schoolwork, books or stationery nearby.",
-        "During each session, I will use a range of activities, resources and practical approaches to make learning engaging and effective. Sessions will be tailored to your child's individual needs, interests and learning goals, with regular opportunities for discussion, questions and feedback.",
-        "At the end of each session, I will briefly review what we have covered and explain any suggested activities or next steps.",
+        "I come to you, and I bring everything we need. All I ask is a table and a quiet spot. A parent or carer stays in the property throughout. I never transport children.",
+        "Before the first session we talk about what would help. School books nearby are useful if you have them.",
+        "Sessions are calm and practical, matched to your child. At the end I tell you what we covered and anything worth a few minutes of practice.",
       ],
       showAreas: true,
       image: "/brand/home-session.webp",
       imageAlt: "Illustration of counting cubes and a phonics flashcard on a kitchen table",
     },
   ],
+
+  gettingStartedLead: "Four steps. The first chat is free, and there is no contract.",
 
   gettingStarted: [
     { n: "01", title: "Send a few details", body: "Use the short form, email me, or message me on Facebook or Instagram. Year group is enough to begin." },
@@ -284,7 +282,7 @@ export const site = {
     { label: "Online", price: "£27", note: "Secure video call, from home.", cta: "Ask about online", href: "/contact?mode=online" },
     { label: "At my home (face to face)", price: "£35", note: "In Waterlooville, off street parking available.", cta: "Ask about my home", href: "/contact?mode=at-mine" },
     { label: "At your home (face to face)", price: "£40", note: "For longer distances, an additional travel fee of £5 may apply.", cta: "Ask about your home", href: "/contact?mode=at-yours" },
-    { label: "Block of six", price: "Price on application", note: "Six 45 minute sessions that hold your regular weekly slot.", cta: "Ask for a quote", href: "/contact?enquiry=block-quote" },
+    { label: "Block of six", price: "Ask in the chat", note: "Six 45 minute sessions that hold your regular weekly slot. We agree the price when we talk.", cta: "Ask for a quote", href: "/contact?enquiry=block-quote" },
     { label: "Introductory chat", price: "Free", note: "15 minutes to talk about your child's needs, interests and learning goals.", cta: "Book a free chat", href: "/contact?enquiry=chat" },
   ],
 
@@ -296,7 +294,7 @@ export const site = {
       { price: "£35", label: "At my home (face to face)" },
       { price: "£40", label: "At your home (face to face)", note: "For longer distances, an additional travel fee of £5 may apply." },
     ],
-    note: "Blocks of six sessions are also available, price on application. No joining fee, no minimum commitment, and the first 15 minute chat is free.",
+    note: "Blocks of six sessions are also available. We agree the price in the free chat. No joining fee, no minimum commitment, and the first 15 minute chat is free.",
     fullCta: "See full pricing",
     quoteCta: "Ask for a block quote",
   },
@@ -349,41 +347,39 @@ export const site = {
     {
       group: "Getting started",
       items: [
-        { q: "What ages do you tutor?", a: ["Growing Minds Tutoring specialises in Key Stage 1, primarily supporting children aged 5 to 7. Sessions are tailored to your child's individual starting point rather than simply their age."] },
-        { q: "What subjects do you cover?", a: [["Phonics and early reading", "English and writing", "Maths", "Handwriting", "Spelling", "Building confidence and independence"]] },
-        { q: "Who will be tutoring my child?", a: ["All sessions are delivered by a qualified primary school teacher with over 15 years' teaching experience, specialising in KS1, with extensive experience in KS1 leadership and leading mathematics within a primary school."] },
-        { q: "How do I get started?", a: ["Simply get in touch for an informal chat about your child, the support you are looking for, availability and the most suitable tutoring option."] },
+        { q: "What ages do you tutor?", a: ["I specialise in Key Stage 1, so mainly children aged 5 to 7 in Reception, Year 1 and Year 2. We start from where your child is, not from a set programme for their age."] },
+        { q: "What subjects do you cover?", a: [["Phonics and early reading", "Writing and spelling", "Maths", "Handwriting", "Building confidence and independence"]] },
+        { q: "Who will be tutoring my child?", a: ["I tutor every session myself. I am a qualified primary school teacher with over 15 years in Key Stage 1, including KS1 leadership and leading maths in a primary school."] },
+        { q: "How do I get started?", a: ["Send a few details on the form, or email me, or message me on Facebook or Instagram. I reply within one working day and we arrange a free 15 minute chat."] },
         {
           q: "What happens in the first session?",
           a: [
-            "The first session will be a relaxed opportunity for your child to get to know me and become familiar with how tutoring works. We will talk about their interests, strengths and any areas they find challenging, helping me to understand how best to support them.",
-            "I may use a range of activities to get a clearer picture of your child's current skills and learning needs. This will not feel like a formal test, and your child will be encouraged throughout.",
-            "By the end of the session, I will have a better understanding of how to tailor future sessions so that they are engaging, supportive and focused on helping your child make progress.",
+            "The first session is for getting to know your child. We talk about what they enjoy and what feels hard, then play a few short activities so I can see how they learn.",
+            "It will not feel like a test. Afterwards I tell you what I noticed and what I would work on next.",
           ],
         },
         {
           q: "How many sessions will my child need?",
           a: [
-            "Every child is different, so there is no set number of sessions. Some children may benefit from a short block of targeted support, while others may benefit from regular, ongoing sessions to build confidence and secure their learning.",
-            "Your child's progress will be continually reviewed, and I will always be open and honest about whether I feel continued tutoring would be beneficial. There is no expectation to commit to tutoring for a set length of time.",
+            "There is no set number. Some children need a short burst of help. Others do better with a regular weekly slot.",
+            "I will be honest about whether tutoring is still helping. You can stop whenever you need to.",
           ],
         },
-        { q: "How often should my child have tutoring?", a: ["For most KS1 children, one regular session per week is a good starting point. Consistency tends to be more beneficial than occasional intensive sessions."] },
-        { q: "How long is each session?", a: ["Standard tutoring sessions are 45 minutes, providing focused learning time while remaining manageable and engaging for younger children."] },
+        { q: "How often should my child have tutoring?", a: ["For most KS1 children, once a week is a good start. Regular short sessions usually help more than occasional long ones."] },
+        { q: "How long is each session?", a: ["Sessions are 45 minutes. That is long enough to do real work, and short enough for a five, six or seven year old."] },
       ],
     },
     {
       group: "Sessions",
       items: [
-        { q: "Where do tutoring sessions take place?", a: ["Flexible options are available: at my home in Waterlooville, at your home within Waterlooville and surrounding areas, or online."] },
-        { q: "Are sessions tailored to my child?", a: ["Absolutely. There is no one-size-fits-all programme. Sessions are planned around your child's individual needs, confidence and learning style, using appropriate resources and activities."] },
-        { q: "Do you follow what my child is learning at school?", a: ["Sessions are informed by the National Curriculum and KS1 expectations, but adapted to your child's individual needs. Areas identified by your child's teacher can also be incorporated."] },
+        { q: "Where do tutoring sessions take place?", a: ["At my home in Waterlooville, at your home in Waterlooville and the surrounding areas, or online."] },
+        { q: "Are sessions tailored to my child?", a: ["Yes. I plan each session around your child, what they can already do, and what they are finding hard."] },
+        { q: "Do you follow what my child is learning at school?", a: ["Yes. I follow the Key Stage 1 curriculum and the phonics scheme and methods your child's school uses, so nothing I do contradicts their teacher. If their teacher has mentioned a particular gap, we can work on that too."] },
         {
           q: "Can I stay during the sessions?",
           a: [
-            "Yes, you are welcome to stay during your child's sessions, particularly if this helps them feel comfortable and settled.",
-            "I will create a calm, supportive learning environment and guide your child through the activities. Some children engage best when a parent or carer is nearby, while others become more independent when given space. We can discuss what is likely to work best for your child and adjust this over time.",
-            "You are also welcome to check in with me before or after sessions so we can share feedback and discuss your child's progress.",
+            "Yes. You are welcome to stay, especially at the start if that helps your child settle.",
+            "Some children like a parent nearby. Others work more freely with a bit of space. We can try both and see what suits them. You can always check in with me before or after the session.",
           ],
         },
       ],
@@ -394,24 +390,22 @@ export const site = {
         {
           q: "What do we need for an online session?",
           a: [
-            "Your child will need a suitable device, such as a laptop, desktop computer or tablet, with a reliable internet connection. A quiet, comfortable space where they can work without too many distractions is also helpful.",
-            "Please make sure the device has a working camera and microphone. I will provide details of the online platform and any joining instructions before the session.",
-            "Any resources or materials needed for the session will be discussed in advance.",
+            "A laptop, desktop or tablet with a camera and microphone, a reliable internet connection, and a quiet place to sit.",
+            "I send the joining details before the session, and we agree any resources in advance.",
           ],
         },
         {
           q: "Do you record sessions?",
           a: [
-            "No, sessions are not routinely recorded. This helps create a comfortable, private learning environment for your child.",
-            "If there is ever a specific reason to record a session, this would be discussed with you in advance, and recording would only take place with your consent. Any recording would be handled securely and deleted when it is no longer needed.",
+            "I do not routinely record sessions. That keeps the lesson private and comfortable.",
+            "If there were ever a reason to record, I would talk to you first and only record with your written consent. Anything recorded would be kept securely and deleted when it is no longer needed.",
           ],
         },
         {
           q: "Will a five-year-old really concentrate on a screen?",
           a: [
-            "Yes, many five-year-olds can engage well with online learning when sessions are carefully planned around their age, interests and attention span.",
-            "Sessions are kept interactive and varied, using conversation, games, visual resources and practical activities rather than expecting your child to sit passively and watch a screen. Short activities and regular changes of pace help maintain focus, and sessions can be adapted if your child needs a movement break or a different approach.",
-            "Every child is different, so I will get to know your child and adjust the sessions to help them feel comfortable, engaged and ready to learn.",
+            "Many five year olds can manage an online session when it is planned for their age. We keep it interactive: talking, games, pictures and short activities, with a movement break if they need one.",
+            "I get to know your child and change the pace if they need it.",
           ],
         },
       ],
@@ -419,29 +413,28 @@ export const site = {
     {
       group: "Supporting your child",
       items: [
-        { q: "Can you help if my child has fallen behind at school?", a: ["Yes. Tutoring can identify and address gaps through targeted, manageable steps, helping children develop secure foundations and the confidence to use their learning independently."] },
-        { q: "Can you support a child who lacks confidence?", a: ["Yes. Growing Minds provides a calm, encouraging and supportive environment where children can make mistakes, ask questions and experience success without the pressures of a busy classroom."] },
-        { q: "My child is shy or reluctant to work. Is that a problem?", a: ["Not at all. Building a positive relationship comes first. Sessions are designed to be warm, positive and age-appropriate rather than feeling like extra school."] },
+        { q: "Can you help if my child has fallen behind at school?", a: ["Yes. We find the gaps and fill them in small, manageable steps, so your child can use the skill on their own."] },
+        { q: "Can you support a child who lacks confidence?", a: ["Yes. Sessions are calm and encouraging. Mistakes are part of learning, and we look for chances for your child to succeed."] },
+        { q: "My child is shy or reluctant to work. Is that a problem?", a: ["Not at all. Getting to know your child comes first. Sessions should feel warm and doable, not like extra school."] },
         {
           q: "Do you work with children with additional needs?",
           a: [
-            "I work with children with a range of additional needs and will take the time to understand your child's individual strengths, needs and learning preferences.",
-            "Sessions are tailored to help your child feel comfortable, supported and able to make progress. I will work closely with you to identify suitable approaches and adapt activities where needed.",
-            "If your child has specific needs or receives support from other professionals, I am happy to discuss how tutoring might complement their existing provision.",
+            "I work with children with a range of additional needs. I take time to understand your child's strengths, needs and what helps them learn, and I adapt the session.",
+            "If other professionals are already supporting your child, I am happy to talk about how tutoring can sit alongside that.",
           ],
         },
-        { q: "Can you help prepare my child for the Year 1 Phonics Screening Check?", a: ["Yes. Targeted phonics support can include recognising graphemes, blending, reading real and pseudo (\"alien\") words, and developing confidence with the skills assessed in the check."] },
+        { q: "Can you help prepare my child for the Year 1 Phonics Screening Check?", a: ["Yes. We can practise recognising sounds, blending, reading real words and nonsense words, and having a go with confidence. The check uses nonsense words, so we practise those too."] },
       ],
     },
     {
       group: "Progress and homework",
       items: [
-        { q: "Will I know how my child is progressing?", a: ["Yes. I will keep you updated on what we are working on, celebrate progress and let you know about areas we are continuing to develop."] },
+        { q: "Will I know how my child is progressing?", a: ["Yes. After every session I send a short note on what we covered and what to practise."] },
         {
           q: "Do you set homework?",
           a: [
-            "Homework is not usually set as a requirement, but I may occasionally suggest a short, manageable activity to practise a skill between sessions. Any activities will be tailored to your child's needs and designed to feel achievable rather than overwhelming. A few minutes of purposeful practice can be more valuable than large amounts of additional work.",
-            "I will discuss any suggested practice with you and make sure it fits comfortably alongside your child's other commitments.",
+            "I do not usually set homework. I may suggest a few minutes of practice between sessions if it would help.",
+            "It should feel achievable, and it should fit around the rest of family life. I talk any practice through with you first.",
           ],
         },
       ],
@@ -449,22 +442,21 @@ export const site = {
     {
       group: "Safeguarding and data",
       items: [
-        { q: "Can I see your DBS certificate?", a: ["Yes. I hold an Enhanced DBS certificate and am happy to provide details on request. This gives families peace of mind that appropriate safeguarding checks have been completed before tutoring begins, including for face-to-face sessions."] },
+        { q: "Can I see your DBS certificate?", a: ["Yes. I hold an Enhanced DBS certificate on the Update Service, and I am happy to show you. You can also check it yourself."] },
         {
           q: "What information do you need about my child?",
           a: [
-            "Before tutoring begins, I would like to understand a little about your child's needs, strengths and interests. Helpful information may include:",
+            "On the enquiry form, your name, email and your child's year group are enough. Once we start, it helps to know a little more, and only what is relevant:",
             [
-              "Their age and school year",
-              "The subjects or areas they would like support with",
-              "Any specific difficulties, concerns or goals",
-              "What they enjoy and what motivates them",
-              "Any relevant information from school, such as recent assessments or teacher feedback",
-              "Any additional needs, learning differences or support strategies that may help",
-              "Their preferred learning style, if known",
+              "Their year group",
+              "The subjects they would like help with",
+              "Anything that feels hard at the moment",
+              "What they enjoy",
+              "Any useful note from school, if you want to share it",
+              "Any additional needs or support that would help me plan",
               "Any important medical, communication or safeguarding information",
             ],
-            "You only need to share information that is relevant to your child's tutoring. All information will be treated sensitively and used to help plan appropriate, personalised sessions.",
+            "Please do not send your child's surname, date of birth or address. I keep what you share private, and I only use it to plan sessions.",
           ],
         },
       ],
@@ -540,7 +532,7 @@ export const site = {
     },
     success: {
       title: "Thank you, that is with me",
-      lead: "I will reply within one working day to arrange your free 15 minute chat. If you would rather not wait, email or Facebook both reach me quickly.",
+      lead: "I will reply within one working day to arrange your free 15 minute chat. If you have not heard by then, check your junk folder, or email me or message me on Facebook.",
     },
     yearGroups: ["Reception", "Year 1", "Year 2", "Other"],
     modeOptions: [
@@ -572,6 +564,30 @@ export const site = {
     title: "Book a free 15 minute chat",
     body: "A short, friendly chat about how your child is getting on and what would help most. No commitment either way.",
     calUrl: "[CAL.COM URL]",
+    nextHeading: "What happens after you send this",
+    chatEyebrow: "The free chat",
+    nextSteps: [
+      "I read your message and reply within one working day.",
+      "We arrange a free 15 minute chat, at a time that suits you.",
+      "If it feels right, we book a first session. There is no contract.",
+    ],
+    chatHeading: "What we cover in the chat",
+    chatPoints: [
+      "How your child is getting on in Reception, Year 1 or Year 2",
+      "What would help most, and which subject to start with",
+      "Whether online, my home or your home would suit your family",
+    ],
+  },
+
+  space: {
+    eyebrow: "At my home",
+    heading: "A quiet desk in Waterlooville",
+    body: "If we meet at my home, we work here. The books and resources are ready, it is calm enough for a young child to settle, and there is off street parking. You are welcome to stay.",
+    image: "/brand/tutoring-space.webp",
+    imageAlt: "Sam's tutoring desk with phonics, early reading, maths and handwriting books, a tablet, coloured pencils and an Aa Bb notebook",
+    caption: "The desk we use for sessions at my home in Waterlooville",
+    cta: "Ask about sessions at my home",
+    href: "/contact?mode=at-mine",
   },
 
   /** The one dark band a page is allowed, and the pale band directly above the
