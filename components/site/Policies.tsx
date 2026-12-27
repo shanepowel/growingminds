@@ -16,7 +16,6 @@ function slugify(h: string) {
 export function Policies() {
   const [tab, setTab] = useState<Tab>("privacy");
 
-  // Deep links: /policies?tab=terms (and legacy #terms) select the tab.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("tab");
@@ -39,10 +38,13 @@ export function Policies() {
 
   return (
     <>
-      <h1 style={{ fontSize: "var(--text-h1-page)", marginBottom: 16 }}>Policies</h1>
+      <p className="gm-eyebrow mt-0 mb-3">The small print</p>
+      <h1 className="mb-6" style={{ fontSize: "var(--text-h1-page)" }}>
+        Policies
+      </h1>
 
       <Tabs value={tab} onValueChange={(v) => select(v as Tab)}>
-        <TabsList aria-label="Policies" className="mb-[30px]">
+        <TabsList aria-label="Policies" className="mb-8">
           {tabs.map((t) => (
             <TabsTrigger key={t.id} value={t.id}>
               {t.label}
@@ -60,30 +62,37 @@ export function Policies() {
   );
 }
 
-function PolicyDoc({ doc }: { doc: { updated: string; sections: readonly { h: string; p: string }[] } }) {
+function PolicyDoc({
+  doc,
+}: {
+  doc: { updated: string; sections: readonly { h: string; p: string }[] };
+}) {
   return (
     <>
-      <p style={{ margin: "0 0 30px", fontSize: "14.5px", color: "var(--color-muted)" }}>
+      <p className="mt-0 mb-6 text-[13.5px] font-medium text-muted">
         Last updated {doc.updated}
       </p>
 
-      <nav aria-label="On this page" className="gm-card-sage" style={{ marginBottom: 34 }}>
-        <p className="gm-eyebrow" style={{ margin: "0 0 12px" }}>
-          On this page
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 20px" }}>
+      <nav aria-label="On this page" className="gm-card-linen mb-10 p-6">
+        <p className="gm-eyebrow mt-0 mb-3">On this page</p>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           {doc.sections.map((s) => (
-            <a key={s.h} href={`#${slugify(s.h)}`} style={{ fontWeight: 700, fontSize: 15 }}>
+            <a
+              key={s.h}
+              href={`#${slugify(s.h)}`}
+              className="text-[14.5px] font-medium text-ink underline decoration-rule-strong underline-offset-3 hover:text-green hover:decoration-green"
+            >
               {s.h}
             </a>
           ))}
         </div>
       </nav>
-      <div style={{ minWidth: 0 }}>
+
+      <div className="min-w-0 divide-y divide-rule border-t border-rule">
         {doc.sections.map((s) => (
-          <div key={s.h} id={slugify(s.h)} style={{ marginBottom: 28, scrollMarginTop: 130 }}>
-            <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>{s.h}</h2>
-            <p style={{ margin: 0, maxWidth: "68ch", fontSize: "16.5px", lineHeight: 1.75, color: "var(--color-body-dark)" }}>
+          <div key={s.h} id={slugify(s.h)} className="scroll-mt-28 py-6">
+            <h2 className="mb-2.5 text-[24px]">{s.h}</h2>
+            <p className="m-0 max-w-[66ch] text-[16.5px] leading-[1.75] text-body-dark">
               {s.p}
             </p>
           </div>

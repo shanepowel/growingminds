@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Nunito, Caveat } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -7,24 +11,26 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StatusBanner } from "@/components/StatusBanner";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 
-const sourceSerif = Source_Serif_4({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-source-serif",
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const nunito = Nunito({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-nunito",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const caveat = Caveat({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-caveat",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -54,7 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body
-        className={`${sourceSerif.variable} ${nunito.variable} ${caveat.variable}`}
+        className={`${bricolage.variable} ${instrumentSerif.variable} ${jakarta.variable}`}
       >
         <HeaderBar />
         <StatusBanner />

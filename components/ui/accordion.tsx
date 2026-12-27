@@ -5,9 +5,6 @@ import { Accordion as AccordionPrimitive } from "radix-ui";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// shadcn/ui Accordion, restyled to the locked tokens in globals.css. Radix
-// supplies the heading, button, region wiring and arrow key navigation.
-
 function Accordion(props: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
@@ -16,7 +13,7 @@ function AccordionItem({ className, ...props }: React.ComponentProps<typeof Acco
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("mb-2.5 overflow-hidden rounded-[14px] border border-rule-soft bg-white", className)}
+      className={cn("border-b border-rule first:border-t", className)}
       {...props}
     />
   );
@@ -28,20 +25,20 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex min-h-11 w-full cursor-pointer items-center gap-3.5 bg-transparent px-5 py-[17px] text-left",
-          "font-body text-[17px] font-extrabold leading-snug text-ink",
-          "focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-green",
+          "group flex min-h-12 w-full cursor-pointer items-center gap-4 bg-transparent py-5 text-left",
+          "font-body text-[17px] font-semibold leading-snug text-ink transition-colors hover:text-green",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green",
           className,
         )}
         {...props}
       >
-        {children}
+        <span>{children}</span>
         <span
           aria-hidden
-          className="ms-auto grid size-[26px] shrink-0 place-items-center rounded-full bg-sage-pale text-green"
+          className="ms-auto grid size-7 shrink-0 place-items-center text-muted transition-colors group-hover:text-ink group-data-[state=open]:text-ink"
         >
-          <Plus size={16} className="group-data-[state=open]:hidden" />
-          <Minus size={16} className="hidden group-data-[state=open]:block" />
+          <Plus size={17} strokeWidth={1.75} className="group-data-[state=open]:hidden" />
+          <Minus size={17} strokeWidth={1.75} className="hidden group-data-[state=open]:block" />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -51,7 +48,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
 function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content data-slot="accordion-content" {...props}>
-      <div className={cn("max-w-[70ch] px-5 pb-[19px] text-base leading-[1.7] text-body", className)}>{children}</div>
+      <div className={cn("max-w-[66ch] pb-6 pr-8 text-[16px] leading-[1.7] text-body", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

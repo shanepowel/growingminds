@@ -1,15 +1,34 @@
 import Link from "next/link";
-import { Check, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
-import { getIcon } from "@/lib/icons";
+import { subjectSpine } from "@/lib/subjects";
 import { Hero } from "@/components/Hero";
 import { TrustBar } from "@/components/TrustBar";
 import { Section } from "@/components/Section";
-import { Card } from "@/components/Card";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Button } from "@/components/Button";
+import { BlobImage } from "@/components/BlobImage";
 import { CtaBand } from "@/components/CtaBand";
 import { Testimonials, publishedTestimonials } from "@/components/site/Testimonials";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+function modePrice(id: string): string {
+  switch (id) {
+    case "online":
+      return "£27";
+    case "sam-home":
+      return "£35";
+    case "family-home":
+      return "£40";
+    default:
+      return "";
+  }
+}
 
 export default function HomePage() {
   return (
@@ -17,167 +36,234 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
 
-      {/* I specialise in + how it works */}
+      {/* 1. Tactile UK KS1 Exercise-Book Subject Shelf */}
       <Section>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 34,
-            alignItems: "start",
-          }}
-        >
-          <Card tone="sage">
-            <h2 style={{ fontSize: 26, marginBottom: 18 }}>I specialise in</h2>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {site.subjects.map((s) => (
-                <li key={s.slug} style={{ display: "flex", gap: 13, alignItems: "flex-start", padding: "9px 0" }}>
-                  <span
-                    aria-hidden
-                    style={{
-                      flex: "0 0 auto",
-                      width: 24,
-                      height: 24,
-                      borderRadius: "50%",
-                      background: "var(--color-green)",
-                      color: "#fff",
-                      display: "grid",
-                      placeItems: "center",
-                      marginTop: 2,
-                    }}
-                  >
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                  <span>
-                    <span style={{ display: "block", fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>
-                      {s.title}
-                    </span>
-                    <span style={{ display: "block", fontSize: 15, color: "var(--color-body)", lineHeight: 1.5 }}>
-                      {s.blurb}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div style={{ borderTop: "1px dashed var(--color-green-soft)", margin: "16px 0 14px" }} />
-            <p style={{ margin: 0, fontWeight: 800, color: "var(--color-green)", fontSize: 16 }}>
-              KS1 specialist tutoring
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[54ch]">
+            <Eyebrow>Key Stage 1 curriculum</Eyebrow>
+            <h2 className="mb-3">
+              I specialise in{" "}
+              <span className="gm-serif font-normal italic text-green text-[1.12em]">
+                five core areas
+              </span>
+            </h2>
+            <p className="gm-lead m-0">
+              Reception, Year 1 and Year 2, matched closely to your child&rsquo;s school phonics scheme and pace.
             </p>
-            <p style={{ margin: 0, fontSize: 15, color: "var(--color-body)" }}>
-              Sessions available online or face to face.
-            </p>
-          </Card>
+          </div>
+          <Link
+            href="/curriculum"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:text-green hover:decoration-green"
+          >
+            <span>Explore full syllabus</span>
+            <ArrowRight
+              size={15}
+              strokeWidth={2}
+              aria-hidden
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
 
-          <div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {site.subjects.map((s) => {
+            const book = subjectSpine(s.slug);
+            return (
+              <Link
+                key={s.slug}
+                href={`/curriculum#${s.slug}`}
+                className={`group relative flex min-h-[218px] flex-col overflow-hidden rounded-[18px] border p-6 pl-7 text-inherit no-underline transition-colors hover:no-underline ${book.cover} ${book.border}`}
+              >
+                <span
+                  aria-hidden
+                  className={`absolute inset-y-0 left-0 w-[6px] ${book.spine}`}
+                />
+                <span className="mb-4 inline-flex self-start rounded-full border border-black/8 bg-white/85 px-2.5 py-0.5 text-[11.5px] font-semibold tracking-[0.03em] text-body-dark">
+                  {book.tag}
+                </span>
+                <h3 className="mb-2 text-[25px] text-ink">{s.title}</h3>
+                <p className="mt-0 mb-5 text-[15px] leading-[1.6] text-body-dark/90">
+                  {s.blurb}
+                </p>
+                <span
+                  className={`mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold ${book.accentText}`}
+                >
+                  <span>View syllabus</span>
+                  <ArrowRight
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden
+                    className="transition-transform duration-150 group-hover:translate-x-1"
+                  />
+                </span>
+              </Link>
+            );
+          })}
+
+          <Link
+            href="/curriculum"
+            className="group flex min-h-[218px] flex-col justify-between rounded-[18px] border border-ink bg-ink p-7 text-white no-underline transition-colors hover:bg-forest hover:border-forest hover:no-underline"
+          >
+            <div>
+              <p className="gm-eyebrow-dark mt-0 mb-3">Personalised</p>
+              <p className="gm-serif m-0 text-[30px] leading-[1.15] italic text-white">
+                Matched to your school&rsquo;s phonics scheme and methods.
+              </p>
+            </div>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-accent-soft">
+              <span>See how sessions work</span>
+              <ArrowRight
+                size={15}
+                strokeWidth={2}
+                aria-hidden
+                className="transition-transform duration-150 group-hover:translate-x-1"
+              />
+            </span>
+          </Link>
+        </div>
+      </Section>
+
+      {/* 2. Three ways to learn: clean editorial spread with transparent prices */}
+      <Section tone="sage">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
             <Eyebrow>How it works</Eyebrow>
-            <h2 style={{ marginBottom: 12 }}>Three ways to learn</h2>
-            <p className="gm-lead" style={{ margin: "0 0 22px", maxWidth: "48ch" }}>
+            <h2 className="mb-4">
+              Three ways{" "}
+              <span className="gm-serif font-normal italic text-green text-[1.12em]">
+                to learn
+              </span>
+            </h2>
+            <p className="gm-lead mt-0 mb-7">
               Pick whatever fits your family. Some children settle best at their own kitchen table, others love the
               novelty of a shared whiteboard.
             </p>
-            <div style={{ display: "grid", gap: 14 }}>
-              {site.modes.map((m) => {
-                const Icon = getIcon(m.icon);
-                return (
-                  <Card key={m.id} href="/curriculum">
-                    <span style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                      <span
-                        aria-hidden
-                        style={{
-                          flex: "0 0 auto",
-                          width: 46,
-                          height: 46,
-                          borderRadius: "50%",
-                          background: "var(--color-sage-pale)",
-                          color: "var(--color-ink)",
-                          display: "grid",
-                          placeItems: "center",
-                        }}
-                      >
-                        <Icon size={20} strokeWidth={1.9} />
-                      </span>
-                      <span style={{ minWidth: 0 }}>
-                        <span style={{ display: "block", fontWeight: 800, fontSize: 18, color: "var(--color-ink)" }}>
-                          {m.title}
-                        </span>
-                        <span style={{ display: "block", fontSize: 15, color: "var(--color-body)", lineHeight: 1.5 }}>
-                          {m.short}
-                        </span>
-                      </span>
-                      <ChevronRight size={20} aria-hidden style={{ marginInlineStart: "auto", color: "var(--color-green-mid)", flex: "0 0 auto" }} />
+            <BlobImage
+              src="/brand/tutoring-space.webp"
+              alt="Phonics, Early Reading, Maths and Handwriting books, a tablet and an Aa Bb notebook on Sam's desk"
+              minHeight={280}
+              objectPosition="center"
+              caption="Practical KS1 books, phonics flashcards and hands-on maths resources"
+            />
+          </div>
+
+          <div className="lg:col-span-7 lg:pt-2">
+            {site.modes.map((m) => (
+              <Link
+                key={m.id}
+                href="/curriculum"
+                className="group gm-ruled-row flex items-start justify-between gap-6 py-7 no-underline hover:no-underline"
+              >
+                <div className="min-w-0">
+                  <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-display text-[24px] font-semibold text-ink transition-colors group-hover:text-green">
+                      {m.title}
                     </span>
-                  </Card>
-                );
-              })}
+                    <span className="text-[14px] font-semibold text-green tabular-nums">
+                      {modePrice(m.id)} / 45 min
+                    </span>
+                  </div>
+                  <p className="m-0 max-w-[50ch] text-[15.5px] leading-[1.65] text-body">
+                    {m.short}
+                  </p>
+                </div>
+                <ArrowRight
+                  size={18}
+                  strokeWidth={1.8}
+                  aria-hidden
+                  className="mt-2 shrink-0 text-muted transition-all duration-150 group-hover:translate-x-1 group-hover:text-ink"
+                />
+              </Link>
+            ))}
+
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Button href="/curriculum" variant="secondary">
+                <span>See what a session looks like</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden />
+              </Button>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* Testimonials */}
+      {/* 3. Full-bleed Persephone sunlit butter parent pull-quote */}
       {publishedTestimonials().length > 0 && (
-        <Section tone="sage">
+        <Section tone="butter">
           <Testimonials />
         </Section>
       )}
 
-      {/* Pricing teaser + FAQ teaser */}
+      {/* 4. Clean printed Tuition Ledger + Interactive Common Questions */}
       <Section>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 34,
-            alignItems: "start",
-          }}
-        >
-          <Card tone="dark">
-            <p className="gm-eyebrow" style={{ color: "var(--color-sage)", margin: "0 0 10px" }}>
-              Pricing
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="gm-card relative overflow-hidden lg:col-span-6">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] bg-green" />
+            <Eyebrow>Fees</Eyebrow>
+            <h2 className="mb-2">Simple and clear</h2>
+            <p className="mt-0 mb-6 text-[15.5px] text-body">
+              {site.pricingSummary.heading}
             </p>
-            <h2 style={{ color: "#fff", margin: "0 0 8px" }}>Simple and clear</h2>
-            <p style={{ color: "var(--color-on-dark)", fontSize: 16, margin: "0 0 10px" }}>{site.pricingSummary.heading}</p>
-            <ul style={{ listStyle: "none", margin: "0 0 14px", padding: 0 }}>
+
+            <ul className="m-0 mb-6 list-none divide-y divide-rule border-y border-rule p-0">
               {site.pricingSummary.prices.map((p) => (
-                <li key={p.label} style={{ display: "flex", alignItems: "baseline", gap: 14, padding: "8px 0" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: 40, fontWeight: 700, lineHeight: 1, color: "#fff", minWidth: "2.4ch" }}>
-                    {p.price}
-                  </span>
-                  <span>
-                    <span style={{ display: "block", color: "#fff", fontWeight: 800, fontSize: 16 }}>{p.label}</span>
+                <li
+                  key={p.label}
+                  className="flex items-baseline justify-between gap-6 py-4"
+                >
+                  <div className="min-w-0">
+                    <span className="block text-[16px] font-semibold text-ink">
+                      {p.label}
+                    </span>
                     {"note" in p && (
-                      <span style={{ display: "block", color: "var(--color-on-dark)", fontSize: 14, lineHeight: 1.5 }}>{p.note}</span>
+                      <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-muted">
+                        {p.note}
+                      </span>
                     )}
+                  </div>
+                  <span className="shrink-0 font-display text-[36px] leading-none font-semibold text-ink tabular-nums">
+                    {p.price}
                   </span>
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: "15.5px", color: "var(--color-on-dark)", lineHeight: 1.6, margin: "0 0 20px" }}>
+
+            <p className="mt-0 mb-6 text-[14.5px] leading-[1.65] text-body">
               {site.pricingSummary.note}
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <Button href="/costs" variant="onDark">
+
+            <div className="flex flex-wrap gap-3">
+              <Button href="/costs" variant="primary">
                 {site.pricingSummary.fullCta}
               </Button>
-              <Button href={site.blockQuoteHref} variant="onDark">
-                {site.pricingSummary.quoteCta} &rarr;
+              <Button href={site.blockQuoteHref} variant="secondary">
+                <span>{site.pricingSummary.quoteCta}</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden />
               </Button>
             </div>
-          </Card>
+          </div>
 
-          <div>
-            <h2 style={{ margin: "0 0 18px" }}>Common questions</h2>
-            {site.faqTeaser.map((f, i) => (
-              <div key={i} style={{ borderBottom: "1px dashed var(--color-sage-line)", padding: "14px 0" }}>
-                <p style={{ margin: "0 0 5px", fontWeight: 800, fontSize: 17, color: "var(--color-ink)" }}>{f.q}</p>
-                <p style={{ margin: 0, fontSize: "15.5px", color: "var(--color-body)", lineHeight: 1.6 }}>{f.a}</p>
-              </div>
-            ))}
+          <div className="lg:col-span-6 lg:pl-4">
+            <Eyebrow>Questions</Eyebrow>
+            <h2 className="mb-5">Common questions</h2>
+            <Accordion type="single" collapsible defaultValue="home-faq-0">
+              {site.faqTeaser.map((f, i) => (
+                <AccordionItem key={i} value={`home-faq-${i}`}>
+                  <AccordionTrigger>{f.q}</AccordionTrigger>
+                  <AccordionContent>{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
             <Link
               href="/faqs"
-              style={{ display: "inline-block", marginTop: 18, fontWeight: 800, fontSize: 16, color: "var(--color-green)" }}
+              className="group mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15.5px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:text-green hover:decoration-green"
             >
-              All questions answered &rarr;
+              <span>All questions answered</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={2}
+                aria-hidden
+                className="transition-transform duration-150 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
         </div>

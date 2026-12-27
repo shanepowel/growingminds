@@ -1,80 +1,92 @@
 /* ================================================================
-   Growing Minds Tutoring - LOCKED STYLESHEET
-   Tailwind v4. This file is the single source of visual truth.
-   Do not add hues, fonts, radii or shadows that are not here.
-   Do not rename tokens. Components consume tokens, never literals.
+   Growing Minds Tutoring - Sunlit British Picture-Book & Editorial
+   Tailwind v4. Gallery alabaster paper, Oxford fountain-pen ink,
+   botanical leaf green, and real UK KS1 exercise-book colour washes.
    ================================================================ */
 
 @import "tailwindcss";
 
 @theme {
-  /* --- colour: greens (brand) --- */
-  --color-ink:        #1B4A2C; /* headings, primary ink on paper      */
-  --color-ink-deep:   #123620; /* hover for ink surfaces               */
-  --color-green:      #2F6B3A; /* links, secondary buttons, ticks      */
-  --color-green-mid:  #4A7C3F; /* primary CTA fill                     */
-  --color-green-soft: #7FA05F; /* leaf mark, decorative only           */
-  --color-sage:       #DCE8CE; /* chips, icon discs on dark            */
-  --color-sage-pale:  #EEF3E6; /* section bands, cards on paper        */
-  --color-sage-line:  #C9D8B8; /* borders on sage                      */
+  /* --- bright sunlit paper surfaces --- */
+  --color-paper:       #FAF9F5; /* primary gallery alabaster         */
+  --color-paper-warm:  #F2EFE7; /* soft warm linen section ground    */
+  --color-surface:     #FFFFFF; /* pure crisp card and form surface  */
 
-  /* --- colour: paper + peach accent --- */
-  --color-paper:      #F7F6F1; /* page background                      */
-  --color-paper-warm: #FAF8F3; /* footer                               */
-  --color-peach:      #F6DCCB; /* hero blob, large soft shapes         */
-  --color-clay:       #D89272; /* leaf mark third leaf, small accents  */
-  --color-clay-ink:   #A9603A; /* Caveat script accents (AA on paper)  */
+  /* --- Oxford fountain-pen ink & botanical leaf green --- */
+  --color-ink:         #141E27; /* razor-sharp modern editorial ink  */
+  --color-ink-deep:    #0D151C; /* deep hover on ink surfaces        */
+  --color-forest:      #164430; /* one deep botanical anchor band    */
+  --color-green:       #1D6342; /* primary brand leaf green (7.1:1)  */
+  --color-green-mid:   #164F34; /* leaf green hover state            */
+  --color-sage:        #D6E9DD; /* soft light green highlight        */
+  --color-sage-pale:   #E8F5EC; /* calm meadow wash (safeguarding)   */
+  --color-sage-line:   #C1DFCB; /* crisp botanical hairline          */
 
-  /* --- colour: text --- */
-  --color-body:       #4C5B51; /* body copy on paper                   */
-  --color-body-dark:  #3E4C44; /* long-form body copy                  */
-  --color-muted:      #75806E; /* legal, captions                      */
-  --color-on-dark:    #DCE8CE; /* body copy on --color-ink             */
-  --color-danger:     #B3261E; /* form errors                          */
-  --color-warn:       #F2C14E; /* status banner                        */
+  /* --- sunlit pencil yellow & warm editorial highlights --- */
+  --color-butter:       #FDF4D2; /* Persephone sunlit endpaper band  */
+  --color-butter-line:  #E9D692; /* warm butter border               */
+  --color-pencil:       #F4C542; /* bright pencil yellow button/mark */
+  --color-pencil-hover: #E5B229; /* pencil yellow hover              */
+  --color-accent:       #1D6342; /* primary brand accent             */
+  --color-accent-hover: #154E33; /* primary accent hover             */
+  --color-accent-text:  #1B5E3F; /* high-contrast green kicker       */
+  --color-accent-soft:  #F5D576; /* warm sunlight on dark forest     */
+  --color-accent-pale:  #FDF4D2; /* warm sunlit highlight card       */
 
-  /* --- borders --- */
-  --color-rule:       #E2E0D4; /* hairline on paper                    */
-  --color-rule-soft:  #E4E9DE; /* card borders                         */
+  /* --- real KS1 desk-book spine colours --- */
+  --color-book-maths:       #256B9B; /* Sky notebook blue             */
+  --color-book-reading:     #D1941E; /* Marigold honey yellow         */
+  --color-book-phonics:     #237A4B; /* Meadow phonics green          */
+  --color-book-handwriting: #BE455D; /* Eraser berry rose             */
+  --color-book-writing:     #604A8A; /* Plum writing ink              */
 
-  /* --- type: exactly three families (bound to next/font in app/layout.tsx) ---
-     The real family sits inside var() as the fallback so the declaration stays
-     valid even if the next/font variable is out of scope. */
-  --font-display: var(--font-source-serif, "Source Serif 4"), Georgia, serif;  /* h1-h3, prices  */
-  --font-body:    var(--font-nunito, Nunito), system-ui, sans-serif;           /* everything else */
-  --font-script:  var(--font-caveat, Caveat), cursive;                         /* accents only    */
+  /* --- reading typography --- */
+  --color-body-dark:   #1C2630; /* primary reading prose             */
+  --color-body:        #47535E; /* secondary prose (7.6:1)           */
+  --color-muted:       #626F7A; /* captions, metadata, legal (5.0:1) */
+  --color-on-dark:     #D5E6DD; /* prose on --color-forest           */
+  --color-danger:      #B42318; /* form validation errors            */
+  --color-warn:        #F0C24B; /* status banner                     */
 
-  /* --- type scale (clamped, mobile first) --- */
-  --text-h1:      clamp(42px, 5.6vw, 68px);
-  --text-h1-page: clamp(34px, 5vw, 54px);
-  --text-h2:      clamp(26px, 3.6vw, 38px);
-  --text-h3:      22px;
-  --text-lead:    19px;
-  --text-body:    17px;
-  --text-small:   15px;
-  --text-eyebrow: 13px;
+  /* --- crisp architectural hairlines --- */
+  --color-rule:        #E4E0D6; /* primary gallery hairline          */
+  --color-rule-soft:   #EEEBE3; /* quiet inner divider               */
+  --color-rule-strong: #CCC6B8; /* interactive control border        */
 
-  /* --- rhythm --- */
-  --space-section: 78px;  /* vertical padding of every <section>       */
-  --space-card:    30px;  /* card inner padding                        */
-  --container:     1180px;
-  --container-narrow: 1000px;
-  --gutter:        24px;
+  /* --- typography (bound via next/font in app/layout.tsx) --- */
+  --font-display: var(--font-bricolage, "Bricolage Grotesque"), system-ui, sans-serif;
+  --font-serif:   var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  --font-body:    var(--font-jakarta, "Plus Jakarta Sans"), system-ui, sans-serif;
 
-  /* --- radius --- */
-  --radius-card:   22px;
-  --radius-input:  11px;
-  --radius-pill:   999px;
-  --radius-blob:   56% 44% 52% 48% / 44% 52% 48% 56%;
-  --radius-blob-b: 56% 44% 38% 62% / 48% 42% 58% 52%;
+  /* --- bold editorial type scale --- */
+  --text-h1:      clamp(42px, 5.4vw, 68px);
+  --text-h1-page: clamp(36px, 4.5vw, 56px);
+  --text-h2:      clamp(28px, 3.3vw, 40px);
+  --text-h3:      23px;
+  --text-lead:    18.5px;
+  --text-body:    16px;
+  --text-small:   14.5px;
+  --text-meta:    12px;
 
-  /* --- elevation: two shadows exist, that is all --- */
-  --shadow-card:  0 2px 12px rgba(27, 74, 44, .05);
-  --shadow-lift:  0 6px 18px rgba(27, 74, 44, .09);
+  /* --- generous gallery rhythm --- */
+  --space-section:    88px;
+  --container:        1200px;
+  --container-narrow: 900px;
+  --gutter:           24px;
+
+  /* --- clean tactile radii --- */
+  --radius-panel:   18px;
+  --radius-frame:   18px;
+  --radius-control: 10px;
+  --radius-pill:    999px;
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     background: var(--color-paper);
@@ -83,99 +95,396 @@
     font-size: var(--text-body);
     line-height: 1.65;
   }
+
   h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 600;
     color: var(--color-ink);
-    letter-spacing: -.015em;
-    line-height: 1.05;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
     text-wrap: pretty;
     margin: 0;
   }
-  h1 { font-size: var(--text-h1); }
+
+  h1 {
+    font-size: var(--text-h1);
+    letter-spacing: -0.035em;
+  }
   h2 { font-size: var(--text-h2); }
-  h3 { font-size: var(--text-h3); }
-  a { color: var(--color-green); text-decoration: none; }
-  a:hover { color: var(--color-ink); text-decoration: underline; }
-  :focus-visible { outline: 3px solid var(--color-green); outline-offset: 2px; }
-  input, textarea, select, button { font-family: inherit; font-size: 16px; }
+  h3 { font-size: var(--text-h3); line-height: 1.18; letter-spacing: -0.02em; }
+
+  a {
+    color: var(--color-green);
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  a:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 }
 
-/* ================================================================
-   LOCKED COMPONENT LAYER
-   Every primitive in the design maps to one class below.
-   If a screen needs something not here, add it here first, once.
-   ================================================================ */
 @layer components {
-  .gm-container      { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-  .gm-container-narrow { max-width: var(--container-narrow); margin-inline: auto; padding-inline: var(--gutter); }
-  .gm-section        { padding-block: var(--space-section); }
-  .gm-band           { background: var(--color-sage-pale); border-block: 1px solid #DFE7D3; }
-  .gm-band-dark      { background: var(--color-ink); color: var(--color-on-dark); }
+  .gm-container {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 
-  .gm-eyebrow        { font-size: var(--text-eyebrow); font-weight: 800; letter-spacing: .16em;
-                       text-transform: uppercase; color: var(--color-green-mid); }
-  .gm-script         { font-family: var(--font-script); color: var(--color-clay-ink); line-height: 1.05; font-size: 30px; }
-  .gm-lead           { font-size: var(--text-lead); line-height: 1.55; color: var(--color-body); max-width: 42ch; }
+  .gm-container-narrow {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 
-  /* buttons: 44px min target, pill, three variants only */
-  .gm-btn            { display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-                       min-height: 44px; padding: 15px 28px; border-radius: var(--radius-pill);
-                       font-weight: 800; font-size: 16.5px; cursor: pointer; border: 0;
-                       transition: background-color .15s ease, color .15s ease; }
-  .gm-btn-primary    { background: var(--color-green-mid); color: #fff; }
-  .gm-btn-primary:hover   { background: var(--color-green); text-decoration: none; color: #fff; }
-  /* The header Contact button: the one place the brand gets depth. */
-  .gm-btn-cta        { background: linear-gradient(165deg, #5A8F49 0%, #3C6E33 55%, var(--color-green) 100%);
-                       color: #fff; padding: 13px 24px 13px 26px; letter-spacing: .01em; font-size: 15px;
-                       box-shadow: 0 1px 0 rgba(255,255,255,.28) inset,
-                                   0 6px 16px -6px rgba(27,74,44,.55),
-                                   0 0 0 1px rgba(27,74,44,.12);
-                       transition: box-shadow .18s ease, transform .18s ease; }
-  .gm-btn-cta:hover  { color: #fff; text-decoration: none; transform: translateY(-1px);
-                       box-shadow: 0 1px 0 rgba(255,255,255,.34) inset,
-                                   0 10px 22px -8px rgba(27,74,44,.62),
-                                   0 0 0 4px rgba(220,232,206,.75); }
-  .gm-btn-cta > .gm-btn-arrow { display: grid; place-items: center; width: 22px; height: 22px;
-                       border-radius: 50%; background: rgba(255,255,255,.18); font-size: 13px; line-height: 1; }
+  .gm-section {
+    padding-block: var(--space-section);
+  }
 
-  .gm-btn-secondary  { background: transparent; color: var(--color-ink); border: 1.5px solid var(--color-sage-line); }
-  .gm-btn-secondary:hover { background: var(--color-sage-pale); text-decoration: none; }
-  .gm-btn-on-dark    { background: var(--color-sage); color: var(--color-ink); }
-  .gm-btn-on-dark:hover   { background: #fff; text-decoration: none; }
+  @media (max-width: 640px) {
+    .gm-section {
+      padding-block: 56px;
+    }
+  }
 
-  .gm-card           { background: #fff; border: 1px solid var(--color-rule-soft);
-                       border-radius: var(--radius-card); padding: var(--space-card); box-shadow: var(--shadow-card); }
-  .gm-card-sage      { background: var(--color-sage-pale); border: 1px solid var(--color-sage-line);
-                       border-radius: var(--radius-card); padding: var(--space-card); }
-  .gm-card-dark      { background: var(--color-ink); color: #fff; border-radius: var(--radius-card); padding: var(--space-card); }
-  .gm-card-link:hover { border-color: #A9C293; box-shadow: var(--shadow-lift); text-decoration: none; }
+  .gm-band {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-rule);
+  }
 
-  .gm-chip           { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 17px;
-                       border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 700;
-                       background: var(--color-sage-pale); border: 1px solid var(--color-sage-line); color: var(--color-ink); }
-  .gm-chip-on        { background: var(--color-green); border-color: var(--color-green); color: #fff; }
+  .gm-band-butter {
+    background: var(--color-butter);
+    border-block: 1px solid var(--color-butter-line);
+  }
 
-  /* organic image frame: the hero and portrait masks */
-  .gm-blob           { border-radius: var(--radius-blob); overflow: hidden; }
-  .gm-blob-alt       { border-radius: var(--radius-blob-b); overflow: hidden; }
-  /* Decorative shapes. Every paper section gets one or two; the section needs
-     position:relative + overflow:hidden and its content a z-index above them. */
-  .gm-blob-peach     { position: absolute; background: var(--color-peach); border-radius: var(--radius-blob-b);
-                       pointer-events: none; z-index: 0; }
-  .gm-blob-sage      { position: absolute; background: var(--color-sage); border-radius: var(--radius-blob);
-                       pointer-events: none; z-index: 0; opacity: .55; }
-  .gm-shaped         { position: relative; overflow: hidden; }
-  .gm-shaped > * + * { position: relative; }
+  .gm-band-dark {
+    background: var(--color-forest);
+    color: var(--color-on-dark);
+  }
 
-  .gm-field          { width: 100%; padding: 13px 14px; border-radius: var(--radius-input);
-                       border: 1.5px solid #D7DECF; background: #FCFDFA; color: #24302A; outline: none; }
-  .gm-field:focus    { border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(47,107,58,.14); }
-  .gm-field-error    { border-color: var(--color-danger); }
-  .gm-label          { display: block; font-weight: 800; font-size: 14.5px; color: var(--color-ink); margin-bottom: 6px; }
+  /* barely-there British exercise-book square grid texture for editorial craft */
+  .gm-grid-paper {
+    background-image:
+      linear-gradient(to right, rgba(20, 30, 39, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 30, 39, 0.032) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
 
-  .gm-navlink        { padding: 7px 10px 5px; font-size: 15px; font-weight: 600; color: var(--color-body);
-                       border-bottom: 2px solid transparent; white-space: nowrap; }
-  .gm-navlink:hover  { color: var(--color-ink); text-decoration: none; }
-  .gm-navlink-active { color: var(--color-ink); font-weight: 800; border-bottom-color: var(--color-green-mid); }
+  /* quiet studio section kicker */
+  .gm-eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--color-green);
+  }
+
+  .gm-eyebrow-dark {
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+  }
+
+  /* poetic Instrument Serif italic accent for headlines and quotes */
+  .gm-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* editorial chapter numeral in Instrument Serif italic */
+  .gm-numeral {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gm-lead {
+    font-size: var(--text-lead);
+    line-height: 1.62;
+    color: var(--color-body);
+    max-width: 52ch;
+  }
+
+  /* tactile modern pill/rounded buttons: 44px minimum target */
+  .gm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .gm-btn:hover {
+    text-decoration: none;
+  }
+
+  /* deep ink primary */
+  .gm-btn-primary {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #FFFFFF;
+  }
+
+  .gm-btn-primary:hover {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: #FFFFFF;
+  }
+
+  /* vibrant botanical leaf green focal CTA */
+  .gm-btn-accent {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: #FFFFFF;
+  }
+
+  .gm-btn-accent:hover {
+    background: var(--color-green-mid);
+    border-color: var(--color-green-mid);
+    color: #FFFFFF;
+  }
+
+  /* warm pencil yellow focal button on dark forest */
+  .gm-btn-sun {
+    background: var(--color-pencil);
+    border-color: var(--color-pencil);
+    color: var(--color-ink);
+  }
+
+  .gm-btn-sun:hover {
+    background: var(--color-pencil-hover);
+    border-color: var(--color-pencil-hover);
+    color: var(--color-ink-deep);
+  }
+
+  .gm-btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-color: var(--color-rule-strong);
+  }
+
+  .gm-btn-secondary:hover {
+    background: var(--color-paper-warm);
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .gm-btn-on-dark {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: var(--color-ink);
+  }
+
+  .gm-btn-on-dark:hover {
+    background: var(--color-butter);
+    border-color: var(--color-butter);
+    color: var(--color-ink-deep);
+  }
+
+  .gm-btn-on-dark-outline {
+    background: transparent;
+    border-color: rgba(213, 230, 221, 0.4);
+    color: #FFFFFF;
+  }
+
+  .gm-btn-on-dark-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.78);
+    color: #FFFFFF;
+  }
+
+  /* crisp gallery panels */
+  .gm-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-panel);
+    padding: 28px;
+  }
+
+  .gm-card-linen {
+    background: var(--color-paper-warm);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-panel);
+    padding: 28px;
+  }
+
+  .gm-card-dark {
+    background: var(--color-forest);
+    color: #FFFFFF;
+    border: 1px solid var(--color-forest);
+    border-radius: var(--radius-panel);
+    padding: 32px;
+  }
+
+  .gm-card-link {
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                transform 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .gm-card-link:hover {
+    border-color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  /* selectable option chips (form multi-select & area chips) */
+  .gm-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: 500;
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule-strong);
+    color: var(--color-body-dark);
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  span.gm-chip {
+    cursor: default;
+    min-height: 34px;
+    padding: 5px 13px;
+    border-color: var(--color-rule);
+    background: var(--color-surface);
+    color: var(--color-body-dark);
+    font-size: 13.5px;
+  }
+
+  button.gm-chip:hover {
+    border-color: var(--color-ink);
+    background: var(--color-paper-warm);
+  }
+
+  .gm-chip-on {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  button.gm-chip-on:hover {
+    background: var(--color-green-mid);
+    border-color: var(--color-green-mid);
+    color: #FFFFFF;
+  }
+
+  /* form fields */
+  .gm-field {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-rule-strong);
+    background: var(--color-surface);
+    color: var(--color-body-dark);
+    outline: none;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .gm-field::placeholder {
+    color: #828E98;
+  }
+
+  .gm-field:focus {
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 3px rgba(29, 99, 66, 0.14);
+  }
+
+  .gm-field-error {
+    border-color: var(--color-danger);
+  }
+
+  .gm-label {
+    display: block;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--color-ink);
+    margin-bottom: 6px;
+  }
+
+  /* navigation links */
+  .gm-navlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-body);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1),
+                border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .gm-navlink:hover {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .gm-navlink-active {
+    color: var(--color-ink);
+    font-weight: 600;
+    border-bottom-color: var(--color-green);
+  }
+
+  /* ruled editorial list row */
+  .gm-ruled-row {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .gm-ruled-row:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  /* clean editorial photograph frame */
+  .gm-photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-frame);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-warm);
+  }
 }

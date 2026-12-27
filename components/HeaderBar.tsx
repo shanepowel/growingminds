@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "./SiteHeader";
 
-/** Client wrapper so the server SiteHeader can highlight the active nav item. */
+/** Client wrapper passing the active route path into SiteHeader. */
 export function HeaderBar() {
   const pathname = usePathname();
-  return <SiteHeader pathname={pathname} />;
+  return <SiteHeader key={pathname} pathname={pathname} />;
 }

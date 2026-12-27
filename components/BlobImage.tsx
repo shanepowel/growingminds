@@ -3,9 +3,7 @@ import Image from "next/image";
 /**
  * Image paths that exist in /public/brand. Crops of Sam's photo come from
  * scripts/photo-variants.cjs; whiteboard-task and home-session are
- * illustrations from scripts/placeholder-images.cjs until real photos arrive. Until a path is listed here, BlobImage renders an organic-masked peach/sage
- * placeholder wash carrying the alt text, so a missing photo never ships as a
- * broken image. Add the path here (and drop the WebP in /public/brand) to go live.
+ * illustrations from scripts/placeholder-images.cjs until real photos arrive.
  */
 const SHIPPED = new Set<string>([
   "/brand/hero.webp",
@@ -18,60 +16,59 @@ const SHIPPED = new Set<string>([
 
 type Props = {
   src: string;
-  alt: string; // never empty: these images carry meaning
-  variant?: "a" | "b"; // two organic masks, alternate them down a page
+  alt: string;
+  variant?: "a" | "b";
   priority?: boolean;
   minHeight?: number;
+  caption?: string;
+  objectPosition?: string;
+  matted?: boolean;
 };
 
-/** Organic-masked photo frame. No child faces to camera in any image. */
-export function BlobImage({ src, alt, variant = "a", priority, minHeight = 420 }: Props) {
-  const mask = variant === "a" ? "gm-blob" : "gm-blob-alt";
-
+/** Clean gallery-framed editorial photograph. */
+export function BlobImage({
+  src,
+  alt,
+  priority,
+  minHeight = 420,
+  caption,
+  objectPosition = "center top",
+}: Props) {
   if (!SHIPPED.has(src)) {
     return (
-      <div
-        className={mask}
-        style={{
-          position: "relative",
-          minHeight,
-          width: "100%",
-          display: "grid",
-          placeItems: "center",
-          padding: 24,
-          background:
-            "linear-gradient(135deg, var(--color-sage-pale) 0%, var(--color-peach) 100%)",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-            fontSize: 12,
-            lineHeight: 1.5,
-            color: "var(--color-body)",
-            textAlign: "center",
-            maxWidth: "34ch",
-          }}
+      <figure className="m-0">
+        <div
+          className="gm-photo-frame grid w-full place-items-center p-6"
+          style={{ minHeight }}
         >
-          {alt}
-        </span>
-      </div>
+          <span className="max-w-[34ch] text-center text-[13.5px] leading-relaxed text-muted">
+            {alt}
+          </span>
+        </div>
+        {caption && (
+          <figcaption className="mt-3 text-[13px] text-muted">{caption}</figcaption>
+        )}
+      </figure>
     );
   }
 
   return (
-    <div
-      className={mask}
-      style={{ position: "relative", minHeight, width: "100%", background: "var(--color-sage-pale)" }}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        sizes="(max-width: 768px) 100vw, 560px"
-        style={{ objectFit: "cover" }}
-      />
-    </div>
+    <figure className="m-0">
+      <div className="gm-photo-frame relative w-full" style={{ minHeight }}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 560px"
+          style={{ objectFit: "cover", objectPosition }}
+        />
+      </div>
+      {caption && (
+        <figcaption className="mt-3 text-[13px] font-medium text-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { site } from "@/content/site";
 import { facebookHref, instagramHref, hasHref } from "@/lib/content";
-import { Section } from "@/components/Section";
+import { SocialIcon, withSocialIcons } from "@/components/site/SocialIcon";
 import { PageIntro } from "@/components/PageIntro";
 import { ContactForm } from "@/components/site/ContactForm";
 
 export const metadata: Metadata = {
   title: "Get in touch",
   description:
-    "Send an enquiry about KS1 tutoring in Waterlooville, the surrounding areas or online. Sam replies within one working day. Message on social media too.",
+    "Send an enquiry about KS1 tutoring in Waterlooville, the surrounding areas or online. Sam replies within one working day. Message on Facebook or Instagram too.",
   alternates: { canonical: "/contact" },
 };
 
@@ -24,122 +24,143 @@ export default async function ContactPage({
   const paused = site.status === "paused";
   const fbHref = facebookHref();
   const igHref = instagramHref();
-  const showBooking = site.booking.enabled;
-  const calConfigured = hasHref(site.booking.calUrl);
+  const showBooking = site.booking.enabled && hasHref(site.booking.calUrl);
 
   return (
-    <>
-      <PageIntro
-        title="Get in touch"
-        lead="Tell me a little about your child and what would help most. I reply within one working day, and the first 15 minute chat is always free with no obligation. You can also message me via social media if that is easier."
-      >
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 28, alignItems: "start" }}>
-        {paused ? (
-          <div className="gm-card">
-            <div
-              aria-hidden
-              style={{ width: 54, height: 54, borderRadius: "50%", background: "var(--color-warn)", color: "#3A2E0B", display: "grid", placeItems: "center", marginBottom: 16 }}
-            >
-              &#9203;
+    <PageIntro
+      kicker="Enquiries"
+      title="Get in touch"
+      lead={withSocialIcons(
+        "Tell me a little about your child and what would help most. I reply within one working day, and the first 15 minute chat is always free with no obligation. You can also message me on Facebook or Instagram if that is easier.",
+      )}
+    >
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          {paused ? (
+            <div className="gm-card">
+              <p className="gm-eyebrow mt-0 mb-2">Availability</p>
+              <h2 className="mb-3 text-[26px]">{site.form.paused.title}</h2>
+              <p className="m-0 text-[16px] leading-[1.7] text-body">
+                {site.form.paused.lead}
+              </p>
             </div>
-            <h2 style={{ fontSize: 26, margin: "0 0 10px" }}>{site.form.paused.title}</h2>
-            <p style={{ margin: 0, fontSize: "16.5px", lineHeight: 1.7, color: "var(--color-body)" }}>{site.form.paused.lead}</p>
-          </div>
-        ) : (
-          <ContactForm defaultMessage={prefill} />
-        )}
+          ) : (
+            <ContactForm defaultMessage={prefill} />
+          )}
+        </div>
 
-        <div style={{ display: "grid", gap: 18 }}>
+        <div className="grid gap-6 lg:col-span-5">
           <div className="gm-card-dark">
-            <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "0 0 16px" }}>
+            <div className="mb-6 flex items-center gap-4">
               <Image
                 src="/brand/sam-avatar.webp"
                 alt={`${site.tutor.name}, your tutor`}
-                width={64}
-                height={64}
-                style={{ borderRadius: "50%", border: "2px solid var(--color-sage)", flex: "0 0 auto" }}
+                width={56}
+                height={56}
+                className="shrink-0 rounded-[8px] border border-white/25 object-cover"
               />
-              <h2 style={{ color: "#fff", fontSize: 22, margin: 0 }}>Or reach me directly</h2>
+              <div>
+                <p className="gm-eyebrow-dark m-0">Direct contact</p>
+                <h2 className="mt-1 text-[23px] text-white">Or reach me directly</h2>
+              </div>
             </div>
-            <a
-              href={`mailto:${site.business.email}`}
-              style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,.08)", border: "1px solid rgba(220,232,206,.3)", borderRadius: 14, padding: "15px 16px", marginBottom: 10, color: "#fff" }}
-            >
-              <span aria-hidden style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--color-sage)", color: "var(--color-ink)", display: "grid", placeItems: "center" }}>
-                <Mail size={18} />
-              </span>
-              <span style={{ minWidth: 0 }}>
-                <span style={{ display: "block", fontWeight: 800, fontSize: 18, wordBreak: "break-word" }}>{site.business.email}</span>
-                <span style={{ display: "block", fontSize: 14, color: "var(--color-on-dark)" }}>{site.business.emailNote}</span>
-              </span>
-            </a>
-            <a
-              href={fbHref}
-              target="_blank"
-              rel="noreferrer"
-              style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,.08)", border: "1px solid rgba(220,232,206,.3)", borderRadius: 14, padding: "15px 16px", color: "#fff" }}
-            >
-              <span aria-hidden style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--color-sage)", color: "var(--color-ink)", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 19 }}>
-                f
-              </span>
-              <span>
-                <span style={{ display: "block", fontWeight: 800, fontSize: 18 }}>{site.business.facebookPageName}</span>
-                <span style={{ display: "block", fontSize: 14, color: "var(--color-on-dark)" }}>Message me on Facebook for enquiries and bookings</span>
-              </span>
-            </a>
-            <a
-              href={igHref}
-              target="_blank"
-              rel="noreferrer"
-              style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,.08)", border: "1px solid rgba(220,232,206,.3)", borderRadius: 14, padding: "15px 16px", marginTop: 10, color: "#fff" }}
-            >
-              <span aria-hidden style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--color-sage)", color: "var(--color-ink)", display: "grid", placeItems: "center", fontWeight: 800, fontSize: 14 }}>
-                IG
-              </span>
-              <span>
-                <span style={{ display: "block", fontWeight: 800, fontSize: 18 }}>{site.business.instagramHandle}</span>
-                <span style={{ display: "block", fontSize: 14, color: "var(--color-on-dark)" }}>Follow on Instagram for tips and updates</span>
-              </span>
-            </a>
-            <p style={{ margin: "14px 0 0", fontSize: "14.5px", color: "var(--color-on-dark)", lineHeight: 1.6 }}>
+
+            <div className="divide-y divide-white/15 border-y border-white/15">
+              <a
+                href={`mailto:${site.business.email}`}
+                className="group flex items-start gap-3.5 py-4 text-white no-underline hover:text-white hover:no-underline"
+              >
+                <Mail
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden
+                  className="mt-1 shrink-0 text-on-dark"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold break-words text-white group-hover:underline group-hover:underline-offset-3">
+                    {site.business.email}
+                  </span>
+                  <span className="mt-0.5 block text-[13.5px] text-on-dark">
+                    {site.business.emailNote}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden
+                  className="mt-1 shrink-0 text-on-dark/70 transition-colors group-hover:text-white"
+                />
+              </a>
+
+              <a
+                href={fbHref}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-start gap-3.5 py-4 text-white no-underline hover:text-white hover:no-underline"
+              >
+                <span className="mt-1 shrink-0 text-on-dark">
+                  <SocialIcon name="facebook" size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-white group-hover:underline group-hover:underline-offset-3">
+                    {site.business.facebookPageName}
+                  </span>
+                  <span className="mt-0.5 block text-[13.5px] text-on-dark">
+                    Message me on Facebook for enquiries and bookings
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden
+                  className="mt-1 shrink-0 text-on-dark/70 transition-colors group-hover:text-white"
+                />
+              </a>
+
+              <a
+                href={igHref}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-start gap-3.5 py-4 text-white no-underline hover:text-white hover:no-underline"
+              >
+                <span className="mt-1 shrink-0 text-on-dark">
+                  <SocialIcon name="instagram" size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-white group-hover:underline group-hover:underline-offset-3">
+                    {site.business.instagramHandle}
+                  </span>
+                  <span className="mt-0.5 block text-[13.5px] text-on-dark">
+                    Follow on Instagram for tips and updates
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden
+                  className="mt-1 shrink-0 text-on-dark/70 transition-colors group-hover:text-white"
+                />
+              </a>
+            </div>
+
+            <p className="mt-5 mb-0 text-[14px] leading-[1.6] text-on-dark">
               I reply within one working day, usually sooner.
             </p>
           </div>
 
           {showBooking && (
             <div className="gm-card">
-              <h2 style={{ fontSize: 22, margin: "0 0 8px" }}>{site.booking.title}</h2>
-              <p style={{ margin: "0 0 16px", fontSize: "15.5px", lineHeight: 1.6, color: "var(--color-body)" }}>{site.booking.body}</p>
-              {calConfigured ? (
-                <iframe
-                  src={site.booking.calUrl}
-                  title="Book a free 15 minute chat"
-                  style={{ width: "100%", minHeight: 420, border: "1px solid var(--color-sage-line)", borderRadius: 14 }}
-                />
-              ) : (
-                <div
-                  style={{
-                    display: "grid",
-                    placeItems: "center",
-                    minHeight: 190,
-                    padding: 16,
-                    textAlign: "center",
-                    fontFamily: "ui-monospace, monospace",
-                    fontSize: 12,
-                    color: "#5f7355",
-                    borderRadius: 14,
-                    border: "1px dashed var(--color-sage-line)",
-                    background: "linear-gradient(135deg, var(--color-sage-pale), var(--color-peach))",
-                  }}
-                >
-                  Cal.com booking embed (add booking.calUrl in content/site.ts to enable)
-                </div>
-              )}
+              <p className="gm-eyebrow mt-0 mb-2">Calendar</p>
+              <h2 className="mb-2 text-[22px]">{site.booking.title}</h2>
+              <p className="mt-0 mb-4 text-[15px] leading-[1.6] text-body">
+                {site.booking.body}
+              </p>
+              <iframe
+                src={site.booking.calUrl}
+                title="Book a free 15 minute chat"
+                className="min-h-[420px] w-full rounded-[6px] border border-rule"
+              />
             </div>
           )}
         </div>
-        </div>
-      </PageIntro>
-    </>
+      </div>
+    </PageIntro>
   );
 }
