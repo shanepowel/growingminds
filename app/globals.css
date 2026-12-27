@@ -131,6 +131,11 @@
     outline-offset: 3px;
   }
 
+  /* green focus rings vanish on the forest band and footer */
+  .gm-dark :focus-visible {
+    outline-color: var(--color-accent-soft);
+  }
+
   input, textarea, select, button {
     font-family: inherit;
     font-size: 16px;

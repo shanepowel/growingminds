@@ -1,44 +1,66 @@
 import Link from "next/link";
-import { Logo } from "./LogoMark";
+import { LogoMark } from "./LogoMark";
 import { site } from "@/content/site";
 import { facebookHref, instagramHref } from "@/lib/content";
 import { SocialIcon } from "@/components/site/SocialIcon";
 
-/** Airy archival-paper stationery footer where Sam's hand-drawn crayon logo rests naturally. */
+const linkClass =
+  "inline-flex min-h-11 items-center text-[15px] text-on-dark hover:text-white";
+
+/** Forest footer that continues straight on from CtaBand, so each page has one ending. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-rule bg-paper text-body">
-      <div className="gm-container py-16">
-        <div className="flex flex-wrap items-start justify-between gap-10 border-b border-rule pb-12">
-          <div className="flex max-w-lg flex-wrap items-center gap-6 sm:flex-nowrap">
-            <Logo width={104} />
-            <div>
-              <p className="gm-serif m-0 text-[26px] leading-snug italic text-ink">
-                {site.brand.tagline}
-              </p>
-              <p className="mt-2 mb-0 text-[14px] leading-relaxed text-muted">
-                {site.footer.credentials.join(" · ")}
-              </p>
-              <p className="mt-0.5 mb-0 text-[14px] text-muted">
-                {site.footer.areaLine.join(" · ")}
-              </p>
-            </div>
+    <footer className="gm-dark bg-forest text-on-dark">
+      <div className="gm-container pt-14 pb-8">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-12">
+          <div className="md:col-span-2 lg:col-span-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 text-white no-underline hover:text-white hover:no-underline"
+            >
+              <span className="rounded-[12px] bg-paper p-1.5">
+                <LogoMark size={38} />
+              </span>
+              <span className="font-display text-[20px] font-medium tracking-[-0.02em]">
+                {site.business.name}
+              </span>
+            </Link>
+            <p className="gm-serif mt-5 mb-0 text-[25px] leading-[1.25] italic text-accent-soft">
+              {site.brand.tagline.split(/(?<=\.) /).map((sentence) => (
+                <span key={sentence} className="block">
+                  {sentence}{" "}
+                </span>
+              ))}
+            </p>
           </div>
 
-          <div className="text-[15px]">
+          <nav aria-label="Footer" className="lg:col-span-4">
+            <p className="gm-eyebrow-dark mt-0 mb-2">{site.footer.exploreHeading}</p>
+            <ul className="m-0 grid list-none grid-cols-2 gap-x-6 p-0">
+              {site.footer.explore.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-4">
+            <p className="gm-eyebrow-dark mt-0 mb-2">{site.footer.contactHeading}</p>
             <a
               href={`mailto:${site.business.email}`}
-              className="font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:text-green hover:decoration-green"
+              className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
             >
               {site.business.email}
             </a>
-            <p className="mt-1.5 mb-0 text-[14px] text-muted">{site.business.emailNote}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div className="flex flex-wrap gap-x-6">
               <a
                 href={facebookHref()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-ink hover:text-green"
+                className={`${linkClass} gap-2`}
               >
                 <SocialIcon name="facebook" size={16} />
                 Facebook
@@ -47,69 +69,37 @@ export function SiteFooter() {
                 href={instagramHref()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-ink hover:text-green"
+                className={`${linkClass} gap-2`}
               >
                 <SocialIcon name="instagram" size={16} />
                 Instagram
               </a>
             </div>
+            <p className="mt-2 mb-0 text-[15px]">{site.footer.areaLine}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 py-11 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <FooterColumn title="Explore" links={site.footer.explore} />
-          </div>
-          <div className="lg:col-span-2">
-            <FooterColumn title="The small print" links={site.footer.legal} />
-          </div>
-          <div className="lg:col-span-4">
-            <p className="gm-eyebrow mt-0 mb-3.5">Safeguarding</p>
-            <p className="m-0 max-w-[38ch] text-[14.5px] leading-[1.7] text-body">
-              {site.business.safeguardingLine}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-[13.5px]">
+          <div>
+            <p className="m-0">
+              &copy; {new Date().getFullYear()} {site.footer.copyright}
             </p>
+            <p className="m-0">{site.business.dbsLine}</p>
           </div>
-          <div className="lg:col-span-3">
-            <p className="gm-eyebrow mt-0 mb-3.5">Areas covered</p>
-            <p className="m-0 text-[14.5px] leading-[1.8] text-body">
-              {site.business.areasCovered.join(" · ")}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule pt-6 text-[13.5px] text-muted">
-          <span>
-            &copy; {new Date().getFullYear()} {site.footer.copyright}
-          </span>
-          <span>{site.business.dbsLine}</span>
+          <ul className="m-0 flex list-none flex-wrap gap-x-6 p-0">
+            {site.footer.legal.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex min-h-11 items-center text-on-dark hover:text-white"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: readonly { href: string; label: string }[];
-}) {
-  return (
-    <div>
-      <p className="gm-eyebrow mt-0 mb-3.5">{title}</p>
-      <ul className="m-0 grid list-none gap-1.5 p-0">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link
-              href={l.href}
-              className="inline-block py-0.5 text-[14.5px] text-body hover:text-ink"
-            >
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

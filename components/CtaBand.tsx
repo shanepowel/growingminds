@@ -3,12 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "./Button";
 import { site } from "@/content/site";
 
-/** Confident deep botanical closing invitation band above the light stationery footer. */
+/** Confident deep botanical closing invitation band that runs into the matching footer. */
 export function CtaBand() {
   return (
-    <section className="bg-forest text-on-dark">
-      <div className="gm-container py-16 md:py-22">
-        <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-12">
+    <section className="gm-dark bg-forest text-on-dark">
+      <div className="gm-container">
+        <div className="grid grid-cols-1 items-center gap-9 border-b border-white/15 py-16 md:py-20 lg:grid-cols-12">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center lg:col-span-7">
             <Image
               src="/brand/sam-avatar.webp"

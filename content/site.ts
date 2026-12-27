@@ -13,8 +13,6 @@ export const site = {
     // No phone number in v1: email is the only direct channel. Do not reintroduce one.
     credentialLine: "Qualified teacher, Enhanced DBS",
     deliveryLine: "Online and face to face",
-    safeguardingLine:
-      "Enhanced DBS certificate, registered on the DBS Update Service. Annual safeguarding training. Happy to show both at our first session.",
     dbsLine: "Enhanced DBS checked, registered on the DBS Update Service.",
     emailNote: "I reply within one working day",
     email: "hello@growingmindstutoring.co",
@@ -49,7 +47,7 @@ export const site = {
       "Sessions are calm, practical and personalised. We use the same phonics scheme and methods your child's school uses, so nothing I do contradicts their teacher. I keep parents in the loop after every session with a short note on what we covered and what to practise.",
     ],
     safeguarding: [
-      "I hold an Enhanced DBS certificate and keep it on the DBS Update Service, so you can check it is current yourself. I complete annual safeguarding training as part of my teaching practice.",
+      "I hold an Enhanced DBS certificate and keep it on the DBS Update Service, so you can check it is current yourself. I complete annual safeguarding training as part of my teaching practice, and I am happy to show you both at our first session.",
       "For sessions at your home, a parent or carer stays in the property throughout. I never transport children. Online sessions happen in a shared space you can see and hear at any time, and nothing is recorded without your written consent.",
     ],
     // Draft wording for now; Sam can replace it with her own before launch.
@@ -72,24 +70,22 @@ export const site = {
   navCta: { href: "/contact", label: "Book a free chat" },
 
   footer: {
+    exploreHeading: "Explore",
     explore: [
-      { href: "/", label: "Home" },
       { href: "/curriculum", label: "What I teach" },
       { href: "/costs", label: "Costs" },
       { href: "/about", label: "About Sam" },
       { href: "/faqs", label: "FAQs" },
       { href: "/insights", label: "Notes for parents" },
-      { href: "/contact", label: "Book a free chat" },
-      { href: "/tutoring-waterlooville", label: "Tutoring in Waterlooville" },
-      { href: "/pupil-area", label: "Pupil area" },
+      { href: "/tutoring-waterlooville", label: "Areas I cover" },
     ],
+    contactHeading: "Get in touch",
+    areaLine: "Waterlooville, surrounding areas and online",
     legal: [
       { href: "/policies", label: "Privacy notice" },
       { href: "/policies?tab=terms", label: "Tutoring terms" },
+      { href: "/pupil-area", label: "Pupil area" },
     ],
-    credentials: ["KS1 Specialist Tutoring", "Qualified Primary Teacher", "15+ Years' Experience", "Enhanced DBS"],
-    areaLine: ["Waterlooville and surrounding areas", "Face-to-face and online sessions"],
-    areasHeading: "Tutoring across Waterlooville and surrounding areas",
     copyright: "Growing Minds Tutoring. Sole trader, Waterlooville.",
   },
 
@@ -112,6 +108,7 @@ export const site = {
   ],
 
   hero: {
+    eyebrow: "Waterlooville & online · Reception to Year 2",
     heading: "A calm place for young minds to grow.",
     lead: "Kind, individual support in maths, reading, phonics and early writing for KS1 children in Waterlooville, the surrounding areas and online.",
     primaryCta: "Book a free 15 minute chat",
@@ -126,12 +123,14 @@ export const site = {
     { icon: "monitor", title: "Online and home tutoring", body: "Flexible sessions online or face to face." },
   ],
 
+  // `worry` is the parent's side of the problem, shown on the home cards.
   // `session` is one or more paragraphs.
   subjects: [
     {
       slug: "maths",
       title: "Maths",
       icon: "plus",
+      worry: "Numbers not clicking?",
       blurb: "Number, place value and the methods their school uses.",
       long: "Most KS1 maths worries stem from shaky number sense. We break down key concepts and use practical resources to ensure your child understands and embeds these concepts before moving on to written methods.",
       outcomes: [
@@ -149,6 +148,7 @@ export const site = {
       slug: "early-reading",
       title: "Early Reading",
       icon: "book-open",
+      worry: "Guessing at words?",
       blurb: "Decoding, fluency and actually enjoying a book.",
       long: "Reading in KS1 is two jobs at once: decoding the words, and understanding them. We build both, with books that are pitched to the phonics phase your child is currently working on.",
       outcomes: [
@@ -166,6 +166,7 @@ export const site = {
       slug: "phonics",
       title: "Phonics",
       icon: "type",
+      worry: "Sounds getting muddled?",
       blurb: "Systematic phonics, matched to your school's scheme.",
       long: "I have an extensive understanding of a range of phonics programmes, including Little Wandle and Letters and Sounds, so I can work alongside whatever programme your child is currently using at school. I will ask which scheme the school uses before the first session.",
       outcomes: [
@@ -183,6 +184,7 @@ export const site = {
       slug: "handwriting",
       title: "Handwriting",
       icon: "pencil",
+      worry: "Finds writing tiring?",
       blurb: "Letter formation, posture and comfortable stamina.",
       long: "Inconsistent writing is usually a grip and formation problem, not carelessness. Fixing it early saves years of frustration and makes every other subject easier. I am trained in a range of handwriting schemes, including Kinetic Letters, which many schools are now using.",
       outcomes: [
@@ -200,6 +202,7 @@ export const site = {
       slug: "writing",
       title: "Writing",
       icon: "pen-line",
+      worry: "Stuck for what to write?",
       blurb: "Sentences, spelling and getting ideas onto paper.",
       long: "Plenty of KS1 children have brilliant ideas and freeze when asked to write them down. We work on the gap between the two.",
       outcomes: [
@@ -216,6 +219,14 @@ export const site = {
       ],
     },
   ],
+
+  /** Sixth card in the home page subject grid, for parents who cannot name the problem yet. */
+  subjectHelp: {
+    title: "Not sure what they need?",
+    body: "Tell me what you are noticing at home or hearing from school, and we can work out where to start.",
+    cta: "Book a free chat",
+    href: "/contact?enquiry=chat",
+  },
 
   // `title` is the short label (home cards, tabs); `heading` and `body` fill the
   // "How a session works" tab on /curriculum.
@@ -268,6 +279,7 @@ export const site = {
     },
   ],
 
+  gettingStartedLead: "Four simple steps, with no contract.",
   gettingStarted: [
     { n: "01", title: "Send a few details", body: "Use the short form, email me, or message me on Facebook or Instagram. Year group is enough to begin." },
     { n: "02", title: "A free 15 minute chat", body: "We talk about how your child is getting on, what would help, and whether I am the right fit. There is no obligation." },
@@ -473,7 +485,7 @@ export const site = {
 
   // Short questions teased on the home page; full set in `faqs`.
   faqTeaser: [
-    { q: "What ages do you tutor?", a: "I specialise in Key Stage 1, mainly supporting children aged 5 to 7." },
+    { q: "What ages do you tutor?", a: "I specialise in Key Stage 1, mainly supporting children aged 5 to 7, and I also work with children in Reception." },
     { q: "How do we get started?", a: "Send a few details and I will reply within one working day. The first 15 minute chat is free, and there is no obligation." },
     { q: "Can I stay during the session?", a: "Yes. You are welcome to stay, especially at the start if that helps your child settle. We can work out what suits them best." },
     { q: "Will I know how my child is getting on?", a: "Yes. After every session I send a short note on what we covered and what to practise." },

@@ -26,7 +26,7 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex min-w-0 flex-col lg:col-span-7">
             <p className="gm-eyebrow mt-0 mb-5">
-              Waterlooville &amp; online &middot; Key Stage 1 (ages 5 to 7)
+              {site.hero.eyebrow}
             </p>
 
             <h1 className="max-w-[14ch]">

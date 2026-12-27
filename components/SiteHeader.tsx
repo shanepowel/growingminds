@@ -61,7 +61,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
           <Link
             href={site.navCta.href}
             onClick={() => setMenuOpen(false)}
-            className="gm-btn gm-btn-primary min-h-[42px] px-3 py-2 text-[13.5px] sm:px-4 sm:text-[14px] md:min-h-[44px] md:px-5 md:text-[14.5px]"
+            className="gm-btn gm-btn-accent min-h-[42px] px-3 py-2 text-[13.5px] sm:px-4 sm:text-[14px] md:min-h-[44px] md:px-5 md:text-[14.5px]"
           >
             {site.navCta.label}
           </Link>

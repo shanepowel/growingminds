@@ -57,7 +57,7 @@ export default function CurriculumPage() {
         <p className="gm-eyebrow mt-0 mb-2">First steps</p>
         <h2 className="mb-3">Getting started</h2>
         <p className="gm-lead mt-0 mb-10 max-w-[58ch]">
-          Four steps, no paperwork, nothing to sign.
+          {site.gettingStartedLead}
         </p>
         <StepList />
       </Section>

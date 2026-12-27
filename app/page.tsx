@@ -78,7 +78,7 @@ export default function HomePage() {
                   className={`absolute inset-y-0 left-0 w-[6px] ${book.spine}`}
                 />
                 <span className="mb-4 inline-flex self-start rounded-full border border-black/8 bg-white/85 px-2.5 py-0.5 text-[11.5px] font-semibold tracking-[0.03em] text-body-dark">
-                  {book.tag}
+                  {s.worry}
                 </span>
                 <h3 className="mb-2 text-[25px] text-ink">{s.title}</h3>
                 <p className="mt-0 mb-5 text-[15px] leading-[1.6] text-body-dark/90">
@@ -98,6 +98,22 @@ export default function HomePage() {
               </Link>
             );
           })}
+          <Link
+            href={site.subjectHelp.href}
+            className="group flex min-h-[218px] flex-col rounded-[18px] border border-dashed border-rule-strong bg-surface p-6 text-inherit no-underline transition-colors hover:border-green hover:no-underline"
+          >
+            <h3 className="mb-2 text-[25px] text-ink">{site.subjectHelp.title}</h3>
+            <p className="mt-0 mb-5 text-[15px] leading-[1.6] text-body">{site.subjectHelp.body}</p>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold text-green">
+              <span>{site.subjectHelp.cta}</span>
+              <ArrowRight
+                size={14}
+                strokeWidth={2}
+                aria-hidden
+                className="transition-transform duration-150 group-hover:translate-x-1"
+              />
+            </span>
+          </Link>
         </div>
       </Section>
 
@@ -157,7 +173,7 @@ export default function HomePage() {
         <p className="gm-eyebrow mt-0 mb-2">First steps</p>
         <h2 className="mb-3">How we get started</h2>
         <p className="gm-lead mt-0 mb-10 max-w-[58ch]">
-          Four steps, no paperwork, nothing to sign.
+          {site.gettingStartedLead}
         </p>
         <StepList />
       </Section>
