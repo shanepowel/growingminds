@@ -49,8 +49,8 @@ export default function PupilAreaPage() {
         </div>
 
         <p className="gm-eyebrow mt-0 mb-4">{site.pupilArea.signIn.onceInHeading}</p>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {site.pupilArea.links.map((l) => {
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {site.pupilArea.links.slice(1).map((l) => {
             const Icon = getIcon(l.icon);
             const href = resolveLink(l.href, l.fallback);
             return (

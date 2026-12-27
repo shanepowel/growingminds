@@ -1,6 +1,8 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { BlobImage } from "./BlobImage";
+import { Button } from "./Button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { site } from "@/content/site";
 
@@ -40,6 +42,12 @@ export function ModeTabs() {
                 </p>
               </div>
             )}
+            <div className="mt-6">
+              <Button href={`/contact?mode=${mode.id}`} variant="secondary">
+                <span>Ask about this way of learning</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden />
+              </Button>
+            </div>
           </div>
           <div className="min-w-0 lg:col-span-5">
             <BlobImage

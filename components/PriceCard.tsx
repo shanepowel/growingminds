@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "./Button";
 
-type Price = { label: string; price: string; duration?: string; note: string; cta?: string };
+type Price = { label: string; price: string; duration?: string; note: string; cta?: string; href?: string };
 type Tone = "paper" | "sky" | "meadow" | "butter" | "dark";
 
 function toneMeta(tone: Tone): { card: string; topBar?: string } {

@@ -27,7 +27,7 @@ export default function WaterloovillePage() {
                 {page.heading}
               </h1>
               <p className="gm-lead mt-0 mb-7 max-w-[54ch]">{page.intro}</p>
-              <Button href="/contact" variant="accent">
+              <Button href="/contact?enquiry=waterlooville" variant="accent">
                 <span>{page.cta}</span>
                 <ArrowRight size={16} strokeWidth={2} aria-hidden />
               </Button>

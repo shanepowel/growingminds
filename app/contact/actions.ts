@@ -9,7 +9,7 @@ import { facebookHref, instagramHref } from "@/lib/content";
 export type EnquiryState = {
   status: "idle" | "success" | "error";
   message?: string;
-  errors?: Partial<Record<"name" | "email" | "message" | "consent" | "form", string>>;
+  errors?: Partial<Record<"name" | "email" | "yearGroup" | "message" | "consent" | "form", string>>;
 };
 
 const yearGroups = site.form.yearGroups as readonly string[];
@@ -22,7 +22,7 @@ const schema = z.object({
   yearGroup: z.string().refine((v) => yearGroups.includes(v), "Please choose a year group."),
   subjects: z.array(z.string()).default([]),
   mode: z.string().refine((v) => modeIds.includes(v), "Please choose where you would like sessions.").optional(),
-  message: z.string().trim().min(5, "A sentence about how I can help is all I need."),
+  message: z.string().trim().max(2000, "Please keep this to a short note.").optional().or(z.literal("")),
   consent: z
     .string()
     .refine((v) => v === "on", "Please tick the box so I know I can reply."),
@@ -168,7 +168,7 @@ export async function submitEnquiry(
     phone: formData.get("phone") ?? "",
     yearGroup: formData.get("yearGroup") ?? "",
     subjects: formData.getAll("subjects").map(String),
-    mode: formData.get("mode") ?? undefined,
+    mode: formData.get("mode") ? String(formData.get("mode")) : undefined,
     message: formData.get("message") ?? "",
     consent: formData.get("consent") ?? "",
   });
@@ -177,7 +177,13 @@ export async function submitEnquiry(
     const errors: EnquiryState["errors"] = {};
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
-      if (key === "name" || key === "email" || key === "message" || key === "consent") {
+      if (
+        key === "name" ||
+        key === "email" ||
+        key === "yearGroup" ||
+        key === "message" ||
+        key === "consent"
+      ) {
         errors[key] = issue.message;
       } else {
         errors.form = errors.form ?? issue.message;
@@ -208,7 +214,9 @@ export async function submitEnquiry(
       yearGroup: parsed.data.yearGroup,
       subjects: parsed.data.subjects,
       mode: parsed.data.mode,
-      message: parsed.data.message,
+      message: parsed.data.message?.trim()
+        ? parsed.data.message.trim()
+        : site.form.defaultMessage,
     });
   } catch (err) {
     console.error("[enquiry] failed to send", err);

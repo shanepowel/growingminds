@@ -20,13 +20,20 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const initialState: EnquiryState = { status: "idle" };
 
-export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
+export function ContactForm({
+  defaultMessage,
+  defaultSubjects,
+  defaultMode,
+}: {
+  defaultMessage?: string;
+  defaultSubjects?: string[];
+  defaultMode?: string;
+}) {
   const isWaitlist = site.status === "waitlist";
   const copy = isWaitlist ? site.form.waitlist : site.form.accepting;
 
@@ -47,14 +54,14 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
     return () => form.removeEventListener("reset", keepControlledValues, true);
   }, []);
 
-  const [subjects, setSubjects] = useState<string[]>([]);
-  const [mode, setMode] = useState<string>("");
+  const [subjects, setSubjects] = useState<string[]>(defaultSubjects ?? []);
+  const [mode, setMode] = useState<string>(defaultMode ?? "");
+  const [yearGroup, setYearGroup] = useState<string>("");
   const [consent, setConsent] = useState(false);
   const [fields, setFields] = useState({
     name: "",
     email: "",
     phone: "",
-    yearGroup: site.form.yearGroups[0] as string,
     message: defaultMessage ?? "",
   });
 
@@ -65,6 +72,11 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
   });
 
   const errors = state.errors ?? {};
+
+  useEffect(() => {
+    if (state.status !== "success") return;
+    window.scrollTo(0, 0);
+  }, [state.status]);
 
   if (state.status === "success") {
     return (
@@ -138,35 +150,48 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
           </Field>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="gm-phone">
-              Phone <span className="font-normal text-muted">(optional)</span>
-            </FieldLabel>
-            <Input
-              id="gm-phone"
-              name="phone"
-              {...bind("phone")}
-              type="tel"
-              autoComplete="tel"
-              placeholder="07000 000000"
-            />
-          </Field>
+        <FieldSet data-invalid={errors.yearGroup ? true : undefined}>
+          <FieldLegend>Child&rsquo;s year group</FieldLegend>
+          <div
+            className="flex flex-wrap gap-2"
+            role="radiogroup"
+            aria-label="Child's year group"
+            aria-invalid={!!errors.yearGroup}
+            aria-describedby={errors.yearGroup ? "gm-year-error" : undefined}
+          >
+            {site.form.yearGroups.map((y) => (
+              <Chip
+                key={y}
+                label={y}
+                role="radio"
+                selected={yearGroup === y}
+                onToggle={() => setYearGroup(y)}
+              />
+            ))}
+          </div>
+          {yearGroup && <input type="hidden" name="yearGroup" value={yearGroup} />}
+          {errors.yearGroup && <FieldError id="gm-year-error">{errors.yearGroup}</FieldError>}
+        </FieldSet>
 
-          <Field>
-            <FieldLabel htmlFor="gm-year">Child&rsquo;s year group</FieldLabel>
-            <NativeSelect id="gm-year" name="yearGroup" {...bind("yearGroup")}>
-              {site.form.yearGroups.map((y) => (
-                <NativeSelectOption key={y} value={y}>
-                  {y}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Field>
-        </div>
+        <Field>
+          <FieldLabel htmlFor="gm-phone">
+            Phone <span className="font-normal text-muted">(optional)</span>
+          </FieldLabel>
+          <Input
+            id="gm-phone"
+            name="phone"
+            {...bind("phone")}
+            type="tel"
+            autoComplete="tel"
+            placeholder="07000 000000"
+          />
+        </Field>
 
         <FieldSet>
-          <FieldLegend>Subjects you are interested in</FieldLegend>
+          <FieldLegend>
+            Subjects you are interested in{" "}
+            <span className="font-normal text-muted">(optional)</span>
+          </FieldLegend>
           <div className="flex flex-wrap gap-2">
             {site.subjects.map((s) => (
               <Chip
@@ -183,14 +208,17 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
         </FieldSet>
 
         <FieldSet>
-          <FieldLegend>Where would you like sessions?</FieldLegend>
+          <FieldLegend>
+            Where would you like sessions?{" "}
+            <span className="font-normal text-muted">(optional)</span>
+          </FieldLegend>
           <div className="flex flex-wrap gap-2">
             {site.form.modeOptions.map((m) => (
               <Chip
                 key={m.id}
                 label={m.label}
                 selected={mode === m.id}
-                onToggle={() => setMode(m.id)}
+                onToggle={() => setMode((cur) => (cur === m.id ? "" : m.id))}
               />
             ))}
           </div>
@@ -198,7 +226,9 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
         </FieldSet>
 
         <Field data-invalid={errors.message ? true : undefined}>
-          <FieldLabel htmlFor="gm-msg">How can I help?</FieldLabel>
+          <FieldLabel htmlFor="gm-msg">
+            How can I help? <span className="font-normal text-muted">(optional)</span>
+          </FieldLabel>
           <Textarea
             id="gm-msg"
             name="message"
@@ -211,7 +241,9 @@ export function ContactForm({ defaultMessage }: { defaultMessage?: string }) {
           {errors.message ? (
             <FieldError id="gm-msg-error">{errors.message}</FieldError>
           ) : (
-            <FieldDescription id="gm-msg-hint">{site.form.childDataHint}</FieldDescription>
+            <FieldDescription id="gm-msg-hint">
+              {site.form.messageOptional} {site.form.childDataHint}
+            </FieldDescription>
           )}
         </Field>
 

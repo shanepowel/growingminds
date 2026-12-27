@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { CheckList } from "./CheckList";
 import { subjectSpine } from "@/lib/subjects";
 import type { ReactNode } from "react";
@@ -55,6 +57,18 @@ export function SubjectCard({
               </p>
             ))}
           </div>
+          <Link
+            href={`/contact?subject=${subject.slug}`}
+            className="group mt-5 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:text-green hover:decoration-green"
+          >
+            <span>Ask about {subject.title}</span>
+            <ArrowRight
+              size={15}
+              strokeWidth={2}
+              aria-hidden
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </Link>
         </div>
 
         <div className="min-w-0 lg:col-span-5 lg:pt-8">
