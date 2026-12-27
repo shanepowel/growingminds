@@ -48,7 +48,7 @@ export default async function ContactPage({
       </ol>
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {paused ? (
             <div className="gm-card">
               <p className="gm-eyebrow mt-0 mb-2">Availability</p>
@@ -66,8 +66,8 @@ export default async function ContactPage({
           )}
         </div>
 
-        <div className="grid gap-6 lg:col-span-5">
-          <div className="gm-card">
+        <div className="grid min-w-0 gap-6 lg:col-span-5">
+          <div className="gm-card min-w-0">
             <p className="gm-eyebrow mt-0 mb-2">{site.booking.chatEyebrow}</p>
             <h2 className="mb-3 text-[22px]">{site.booking.chatHeading}</h2>
             <ul className="m-0 list-none space-y-3 p-0">
@@ -82,7 +82,7 @@ export default async function ContactPage({
             </ul>
           </div>
 
-          <div className="gm-card-dark">
+          <div className="gm-card-dark min-w-0">
             <div className="mb-6 flex items-center gap-4">
               <Image
                 src="/brand/sam-avatar.webp"
@@ -109,7 +109,7 @@ export default async function ContactPage({
                   className="mt-1 shrink-0 text-on-dark"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold break-words text-white group-hover:underline group-hover:underline-offset-3">
+                  <span className="block font-semibold break-all text-white group-hover:underline group-hover:underline-offset-3">
                     {site.business.email}
                   </span>
                   <span className="mt-0.5 block text-[13.5px] text-on-dark">
