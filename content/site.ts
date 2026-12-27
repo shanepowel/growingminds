@@ -61,25 +61,25 @@ export const site = {
     tagline: "Little steps. Growing confidence. Growing minds.",
   },
 
-  /** Nav is five links plus the Contact button and the Pupil Area sign in. */
+  /** Nav is parent questions: what I teach, costs, about Sam, FAQs, then the chat button. */
   nav: [
     { href: "/", label: "Home" },
-    { href: "/curriculum", label: "Curriculum" },
+    { href: "/curriculum", label: "What I teach" },
     { href: "/costs", label: "Costs" },
-    { href: "/insights", label: "Insights" },
-    { href: "/about", label: "About" },
+    { href: "/about", label: "About Sam" },
+    { href: "/faqs", label: "FAQs" },
   ],
-  navCta: { href: "/contact", label: "Get in touch" },
+  navCta: { href: "/contact", label: "Book a free chat" },
 
   footer: {
     explore: [
       { href: "/", label: "Home" },
-      { href: "/curriculum", label: "Curriculum" },
+      { href: "/curriculum", label: "What I teach" },
       { href: "/costs", label: "Costs" },
-      { href: "/insights", label: "Insights" },
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
+      { href: "/about", label: "About Sam" },
       { href: "/faqs", label: "FAQs" },
+      { href: "/insights", label: "Notes for parents" },
+      { href: "/contact", label: "Book a free chat" },
       { href: "/tutoring-waterlooville", label: "Tutoring in Waterlooville" },
       { href: "/pupil-area", label: "Pupil area" },
     ],
@@ -114,8 +114,8 @@ export const site = {
   hero: {
     heading: "A calm place for young minds to grow.",
     lead: "Kind, individual support in maths, reading, phonics and early writing for KS1 children in Waterlooville, the surrounding areas and online.",
-    primaryCta: "Book a free discovery call",
-    secondaryCta: "Get in touch",
+    primaryCta: "Book a free 15 minute chat",
+    secondaryCta: "Email Sam",
     scriptNote: "Little steps. Growing confidence. Growing minds.",
     imageAlt: "Sam smiling at her tutoring desk with a tablet, phonics and maths books, and counting cubes",
   },
@@ -269,10 +269,10 @@ export const site = {
   ],
 
   gettingStarted: [
-    { n: "01", title: "Get in touch", body: "Please fill out the online enquiry form, or message me on Facebook or Instagram." },
-    { n: "02", title: "A free 15 minute chat", body: "We will begin with a free 15 minute chat to discuss your child's needs, interests and learning goals. This is an opportunity for you to ask any questions and for us to decide whether my tutoring support would be a good fit for your child." },
-    { n: "03", title: "First session", body: "The first session will focus on getting to know your child. Through short activities and games, I will identify the areas we will work on and begin to understand how your child learns best. I will then use this information to plan engaging, personalised sessions." },
-    { n: "04", title: "A regular slot", body: "We will agree on a regular weekly slot that works best for you and your child. This arrangement will be reviewed after roughly six weeks, when I will provide detailed feedback on your child's progress and discuss any recommended next steps." },
+    { n: "01", title: "Send a few details", body: "Use the short form, email me, or message me on Facebook or Instagram. Year group is enough to begin." },
+    { n: "02", title: "A free 15 minute chat", body: "We talk about how your child is getting on, what would help, and whether I am the right fit. There is no obligation." },
+    { n: "03", title: "A first session", body: "The first session is about getting to know your child. Short activities and games, not a formal test." },
+    { n: "04", title: "A regular weekly slot", body: "If it feels right, we keep a weekly time that suits your family. You can stop or change whenever you need to." },
   ],
 
   /** Where every "ask for a quote" button points. The contact form pre-fills its
@@ -281,11 +281,11 @@ export const site = {
 
   // All prices are for a 45 minute session.
   pricing: [
-    { label: "Online", price: "£27", note: "Secure video call, from home." },
-    { label: "At my home (face to face)", price: "£35", note: "In Waterlooville, off street parking available." },
-    { label: "At your home (face to face)", price: "£40", note: "For longer distances, an additional travel fee of £5 may apply." },
-    { label: "Block of six", price: "Price on application", note: "Six 45 minute sessions that hold your regular weekly slot.", cta: "Ask for a quote" },
-    { label: "Introductory chat", price: "Free", note: "15 minutes to talk about your child's needs, interests and learning goals." },
+    { label: "Online", price: "£27", note: "Secure video call, from home.", cta: "Ask about online", href: "/contact?mode=online" },
+    { label: "At my home (face to face)", price: "£35", note: "In Waterlooville, off street parking available.", cta: "Ask about my home", href: "/contact?mode=at-mine" },
+    { label: "At your home (face to face)", price: "£40", note: "For longer distances, an additional travel fee of £5 may apply.", cta: "Ask about your home", href: "/contact?mode=at-yours" },
+    { label: "Block of six", price: "Price on application", note: "Six 45 minute sessions that hold your regular weekly slot.", cta: "Ask for a quote", href: "/contact?enquiry=block-quote" },
+    { label: "Introductory chat", price: "Free", note: "15 minutes to talk about your child's needs, interests and learning goals.", cta: "Book a free chat", href: "/contact?enquiry=chat" },
   ],
 
   // Short pricing card on the home page. Full pricing lives on /costs.
@@ -327,7 +327,7 @@ export const site = {
     eyebrow: "Waterlooville and surrounding areas",
     heading: "KS1 tutoring in Waterlooville",
     intro: "I am a qualified primary school teacher with over 15 years' experience in Key Stage 1, offering one-to-one tutoring for children aged 5 to 7. Sessions take place at my home in Waterlooville, at your home within Waterlooville and surrounding areas, or online.",
-    cta: "Enquire about a Waterlooville slot",
+    cta: "Book a free 15 minute chat",
     imageAlt: "Sam, a qualified primary school teacher based in Waterlooville, at her desk",
     areasHeading: "Areas I cover around Waterlooville",
     areasLead: "Face to face sessions at your home in any of these areas. Anywhere further afield, online works just as well and there is no travel to pay for.",
@@ -474,7 +474,9 @@ export const site = {
   // Short questions teased on the home page; full set in `faqs`.
   faqTeaser: [
     { q: "What ages do you tutor?", a: "I specialise in Key Stage 1, mainly supporting children aged 5 to 7." },
-    { q: "Do you set homework?", a: "Follow up activities can be set, but this is kept to a minimum. Getting the most out of each session is the main focus." },
+    { q: "How do we get started?", a: "Send a few details and I will reply within one working day. The first 15 minute chat is free, and there is no obligation." },
+    { q: "Can I stay during the session?", a: "Yes. You are welcome to stay, especially at the start if that helps your child settle. We can work out what suits them best." },
+    { q: "Will I know how my child is getting on?", a: "Yes. After every session I send a short note on what we covered and what to practise." },
   ],
 
   /** /pupil-area. Signposting only in v1: no auth on this site, Google Classroom is the login. */
@@ -484,8 +486,8 @@ export const site = {
     // When false, they point at Google Classroom directly (links[0].href or its fallback).
     appEnabled: false,
     appUrl: "https://pupils.growingmindstutoring.co",
-    intro: "Everything for your child's sessions lives in one place: your own Google Classroom. There is no separate password for this website, and nothing for your child to remember.",
-    note: "You sign in with the Google account you gave me when we started. Your classroom is private to your family, and only you and I can see it.",
+    intro: "If we already work together, start here. Sign in to Google Classroom with the Google account you gave me. Homework, notes and your weekly links live there.",
+    note: "There is nothing for your child to remember. Parents sign in. Your classroom is private to your family, and only you and I can see it.",
     links: [
       { icon: "graduation-cap", title: "Google Classroom", body: "Homework, marked work, my comments and the class stream. One classroom per child, private to your family.", cta: "Sign in with Google", href: "[GOOGLE CLASSROOM URL]", fallback: "https://classroom.google.com" },
       { icon: "pen-line", title: "Session whiteboard", body: "The shared board we draw on together. Every page from every session is saved here for revision.", cta: "Open your board", href: "[BITPAPER URL]", fallback: "https://bitpaper.io" },
@@ -505,7 +507,7 @@ export const site = {
       body: "One tap with the Google account you already use. Your child's homework, marked work, whiteboard pages and session notes are all waiting inside, along with the video link for your slot.",
       cta: "Sign in with Google",
       reassurance: "Parents sign in, not children. Your child never needs an account.",
-      onceInHeading: "Once you are in",
+      onceInHeading: "Also pinned in Classroom",
     },
 
     safety: {
@@ -523,9 +525,9 @@ export const site = {
 
   form: {
     accepting: {
-      title: "Send me an enquiry",
-      lead: "A few details is all I need. I reply within one working day.",
-      submit: "Send enquiry",
+      title: "Tell me a little about your child",
+      lead: "Name, email and year group are enough. I reply within one working day. The first 15 minutes are free, and there is no contract.",
+      submit: "Send and I will reply",
     },
     waitlist: {
       title: "Join the waitlist",
@@ -538,7 +540,7 @@ export const site = {
     },
     success: {
       title: "Thank you, that is with me",
-      lead: "I will reply within one working day. If you would rather not wait, or your email has gone astray, both of these reach me quickly.",
+      lead: "I will reply within one working day to arrange your free 15 minute chat. If you would rather not wait, email or Facebook both reach me quickly.",
     },
     yearGroups: ["Reception", "Year 1", "Year 2", "Other"],
     modeOptions: [
@@ -550,8 +552,12 @@ export const site = {
     /** Pre-filled "How can I help?" text, keyed by the `enquiry` query parameter. */
     prefill: {
       "block-quote": "I'd like a quote for a block of six sessions.",
+      chat: "I would like a free 15 minute chat about tutoring.",
+      waterlooville: "I am looking for KS1 tutoring in or around Waterlooville.",
     } as Record<string, string>,
     childDataHint: "Please do not include your child's name or anything sensitive. Year group is all I need to begin.",
+    messageOptional: "Optional. A sentence is enough, or leave this blank and I will still reply.",
+    defaultMessage: "I would like a free 15 minute chat about tutoring.",
   },
 
   /** Keyed by status so <StatusBanner> can index it directly. */
@@ -564,7 +570,7 @@ export const site = {
   booking: {
     enabled: true,
     title: "Book a free 15 minute chat",
-    body: "Pick a time that suits you. We will talk about how your child is getting on and what would help most. No commitment either way.",
+    body: "A short, friendly chat about how your child is getting on and what would help most. No commitment either way.",
     calUrl: "[CAL.COM URL]",
   },
 
@@ -572,8 +578,8 @@ export const site = {
    *  footer. Both draw on this single set of fields. */
   footerCta: {
     kicker: "Not sure where to start?",
-    body: "Tell me a little about your child and I will come back to you within one working day. The first chat is free and there is no obligation.",
-    primary: "Send an enquiry",
+    body: "Send a few details and I will come back to you within one working day. The first 15 minute chat is free and there is no obligation.",
+    primary: "Book a free 15 minute chat",
   },
 
   legal: {

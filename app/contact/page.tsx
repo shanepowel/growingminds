@@ -3,24 +3,25 @@ import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { site } from "@/content/site";
 import { facebookHref, instagramHref, hasHref } from "@/lib/content";
+import { enquiryDefaults, type EnquirySearchParams } from "@/lib/enquiry";
 import { SocialIcon, withSocialIcons } from "@/components/site/SocialIcon";
 import { PageIntro } from "@/components/PageIntro";
 import { ContactForm } from "@/components/site/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Get in touch",
+  title: "Book a free 15 minute chat",
   description:
-    "Send an enquiry about KS1 tutoring in Waterlooville, the surrounding areas or online. Sam replies within one working day. Message on Facebook or Instagram too.",
+    "Send a few details about KS1 tutoring in Waterlooville, the surrounding areas or online. Sam replies within one working day. The first 15 minute chat is free.",
   alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ enquiry?: string | string[] }>;
+  searchParams: Promise<EnquirySearchParams>;
 }) {
-  const { enquiry } = await searchParams;
-  const prefill = typeof enquiry === "string" ? site.form.prefill[enquiry] : undefined;
+  const params = await searchParams;
+  const defaults = enquiryDefaults(params);
   const paused = site.status === "paused";
   const fbHref = facebookHref();
   const igHref = instagramHref();
@@ -29,9 +30,9 @@ export default async function ContactPage({
   return (
     <PageIntro
       kicker="Enquiries"
-      title="Get in touch"
+      title="Book a free 15 minute chat"
       lead={withSocialIcons(
-        "Tell me a little about your child and what would help most. I reply within one working day, and the first 15 minute chat is always free with no obligation. You can also message me on Facebook or Instagram if that is easier.",
+        "Use the short form below, or email me, or message me on Facebook or Instagram if that is easier.",
       )}
     >
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -45,7 +46,11 @@ export default async function ContactPage({
               </p>
             </div>
           ) : (
-            <ContactForm defaultMessage={prefill} />
+            <ContactForm
+              defaultMessage={defaults.message}
+              defaultSubjects={defaults.subjects}
+              defaultMode={defaults.mode}
+            />
           )}
         </div>
 

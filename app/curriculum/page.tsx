@@ -9,7 +9,7 @@ import { SubjectCard } from "@/components/SubjectCard";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Curriculum",
+  title: "What I teach",
   description:
     "How a session works, then everything I teach: Maths, Early Reading, Phonics, Handwriting and Writing, aligned to the Key Stage 1 national curriculum.",
   alternates: { canonical: "/curriculum" },
@@ -20,7 +20,7 @@ export default function CurriculumPage() {
     <>
       <PageIntro
         kicker="What we actually do"
-        title="Curriculum"
+        title="What I teach"
         lead="How a session works, then everything I teach. All of it aligned to the Key Stage 1 national curriculum and to the phonics scheme your child's school follows."
       >
         <nav aria-label="Jump to subject" className="flex flex-wrap items-center gap-2.5">

@@ -66,7 +66,7 @@ export function Hero() {
                   className="transition-transform duration-150 group-hover:translate-x-0.5"
                 />
               </Button>
-              <Button href="/contact" variant="secondary" className="px-6">
+              <Button href={`mailto:${site.business.email}`} variant="secondary" className="px-6">
                 {site.hero.secondaryCta}
               </Button>
             </div>

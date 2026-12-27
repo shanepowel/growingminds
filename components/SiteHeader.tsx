@@ -6,21 +6,21 @@ import { Menu, UserRound, X } from "lucide-react";
 import { LogoMark } from "./LogoMark";
 import { site } from "@/content/site";
 
-/** Single-row sticky header on desktop and mobile, with a clean drawer below md. */
+/** Single-row sticky header on desktop and mobile, with a clean drawer below lg. */
 export function SiteHeader({ pathname }: { pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md">
-      <div className="gm-container flex h-[64px] items-center justify-between gap-4 md:h-[72px] md:gap-6">
+      <div className="gm-container flex h-[64px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:h-[72px] md:gap-6">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="flex shrink-0 items-center gap-2.5 no-underline hover:no-underline md:gap-3"
+          className="flex min-w-0 items-center gap-2 no-underline hover:no-underline sm:gap-2.5 md:gap-3"
         >
           <LogoMark size={36} />
           <span className="leading-none">
-            <span className="block font-display text-[19px] font-medium tracking-[-0.025em] whitespace-nowrap text-ink md:text-[21px]">
+            <span className="block font-display text-[17px] font-medium tracking-[-0.025em] whitespace-nowrap text-ink sm:text-[19px] md:text-[21px]">
               Growing Minds
             </span>
             <span className="mt-0.5 block text-[10px] font-bold tracking-[0.22em] text-muted uppercase">
@@ -29,7 +29,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {site.nav.map((item) => {
             const active =
               item.href === "/"
@@ -61,7 +61,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
           <Link
             href={site.navCta.href}
             onClick={() => setMenuOpen(false)}
-            className="gm-btn gm-btn-primary min-h-[42px] px-4 py-2 text-[14px] md:min-h-[44px] md:px-5 md:text-[14.5px]"
+            className="gm-btn gm-btn-primary min-h-[42px] px-3 py-2 text-[13.5px] sm:px-4 sm:text-[14px] md:min-h-[44px] md:px-5 md:text-[14.5px]"
           >
             {site.navCta.label}
           </Link>
@@ -71,7 +71,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex size-11 items-center justify-center rounded-[8px] border border-rule-strong bg-surface text-ink transition-colors hover:border-ink hover:bg-paper-warm md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[8px] border border-rule-strong bg-surface text-ink transition-colors hover:border-ink hover:bg-paper-warm lg:hidden"
           >
             {menuOpen ? <X size={20} strokeWidth={1.8} /> : <Menu size={20} strokeWidth={1.8} />}
           </button>
@@ -82,7 +82,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-rule bg-paper px-6 py-4 md:hidden"
+          className="border-t border-rule bg-paper px-6 py-4 lg:hidden"
         >
           <ul className="m-0 list-none divide-y divide-rule-soft p-0">
             {site.nav.map((item) => {

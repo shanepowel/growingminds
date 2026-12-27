@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="flex flex-wrap justify-center gap-3">
         <Button href="/">Back to the home page</Button>
         <Button href="/contact" variant="secondary">
-          Get in touch
+          Book a free chat
         </Button>
       </div>
     </section>

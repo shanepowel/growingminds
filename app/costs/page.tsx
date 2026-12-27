@@ -29,17 +29,17 @@ export default function CostsPage() {
               tier={p}
               tone={SESSION_TONES[i] ?? "paper"}
               unit="/ 45 min"
-              ctaHref={site.blockQuoteHref}
+              ctaHref={p.href}
             />
           ))}
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {blockTier && (
-            <PriceCard tier={blockTier} tone="dark" ctaHref={site.blockQuoteHref} />
+            <PriceCard tier={blockTier} tone="dark" ctaHref={blockTier.href} />
           )}
           {chatTier && (
-            <PriceCard tier={chatTier} tone="butter" ctaHref="/contact" />
+            <PriceCard tier={chatTier} tone="butter" ctaHref={chatTier.href} />
           )}
         </div>
       </PageIntro>

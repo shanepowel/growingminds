@@ -1,14 +1,35 @@
 "use client";
 
-type Props = { label: string; selected?: boolean; onToggle?: () => void };
+type ChipRole = "checkbox" | "radio";
 
-/** Static area chip when onToggle is absent, multi-select control when present. */
-export function Chip({ label, selected, onToggle }: Props) {
+type Props = {
+  label: string;
+  selected?: boolean;
+  onToggle?: () => void;
+  role?: ChipRole;
+};
+
+/** Static area chip when onToggle is absent; selectable control when present. */
+export function Chip({ label, selected, onToggle, role = "checkbox" }: Props) {
   const cls = `gm-chip ${selected ? "gm-chip-on" : ""}`.trim();
   if (!onToggle) return <span className={cls}>{label}</span>;
-  return (
-    <button type="button" role="checkbox" aria-checked={!!selected} onClick={onToggle} className={cls}>
-      {label}
-    </button>
-  );
+
+  switch (role) {
+    case "checkbox":
+      return (
+        <button type="button" role="checkbox" aria-checked={!!selected} onClick={onToggle} className={cls}>
+          {label}
+        </button>
+      );
+    case "radio":
+      return (
+        <button type="button" role="radio" aria-checked={!!selected} onClick={onToggle} className={cls}>
+          {label}
+        </button>
+      );
+    default: {
+      const exhaustive: never = role;
+      return exhaustive;
+    }
+  }
 }
