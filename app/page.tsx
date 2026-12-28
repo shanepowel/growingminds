@@ -71,23 +71,23 @@ export default function HomePage() {
               <Link
                 key={s.slug}
                 href={`/curriculum#${s.slug}`}
-                className={`group relative flex min-h-[218px] flex-col overflow-hidden rounded-[18px] border p-6 pl-7 text-inherit no-underline transition-colors hover:no-underline ${book.cover} ${book.border}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[18px] border py-4 pr-12 pl-6 sm:min-h-[218px] sm:p-6 sm:pl-7 text-inherit no-underline transition-colors hover:no-underline ${book.cover} ${book.border}`}
               >
                 <span
                   aria-hidden
                   className={`absolute inset-y-0 left-0 w-[6px] ${book.spine}`}
                 />
-                <span className="mb-4 inline-flex self-start rounded-full border border-black/8 bg-white/85 px-2.5 py-0.5 text-[11.5px] font-semibold tracking-[0.03em] text-body-dark">
+                <span className="mb-2 inline-flex self-start sm:mb-4 rounded-full border border-black/8 bg-white/85 px-2.5 py-0.5 text-[11.5px] font-semibold tracking-[0.03em] text-body-dark">
                   {s.worry}
                 </span>
-                <h3 className="mb-2 text-[25px] text-ink">{s.title}</h3>
-                <p className="mt-0 mb-5 text-[15px] leading-[1.6] text-body-dark/90">
+                <h3 className="text-[22px] text-ink sm:mb-2 sm:text-[25px]">{s.title}</h3>
+                <p className="mt-0 mb-5 hidden text-[15px] leading-[1.6] text-body-dark/90 sm:block">
                   {s.blurb}
                 </p>
                 <span
-                  className={`mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold ${book.accentText}`}
+                  className={`absolute top-1/2 right-5 inline-flex -translate-y-1/2 items-center gap-1.5 text-[14px] font-semibold sm:static sm:mt-auto sm:translate-y-0 ${book.accentText}`}
                 >
-                  <span>Read more</span>
+                  <span className="sr-only sm:not-sr-only">Read more</span>
                   <ArrowRight
                     size={14}
                     strokeWidth={2}
@@ -100,7 +100,7 @@ export default function HomePage() {
           })}
           <Link
             href={site.subjectHelp.href}
-            className="group flex min-h-[218px] flex-col rounded-[18px] border border-dashed border-rule-strong bg-surface p-6 text-inherit no-underline transition-colors hover:border-green hover:no-underline"
+            className="group flex flex-col rounded-[18px] border border-dashed border-rule-strong bg-surface p-5 sm:min-h-[218px] sm:p-6 text-inherit no-underline transition-colors hover:border-green hover:no-underline"
           >
             <h3 className="mb-2 text-[25px] text-ink">{site.subjectHelp.title}</h3>
             <p className="mt-0 mb-5 text-[15px] leading-[1.6] text-body">{site.subjectHelp.body}</p>
@@ -137,15 +137,15 @@ export default function HomePage() {
             <Link
               key={m.id}
               href={`/contact?mode=${m.id}`}
-              className="group gm-card gm-card-link flex min-h-[220px] flex-col text-inherit"
+              className="group gm-card gm-card-link flex flex-col max-md:p-5 md:min-h-[220px] text-inherit"
             >
-              <span className="mb-1.5 block min-h-[80px] font-display text-[24px] font-semibold text-ink transition-colors group-hover:text-green">
+              <span className="mb-1.5 block font-display text-[21px] leading-snug md:min-h-[80px] md:text-[24px] font-semibold text-ink transition-colors group-hover:text-green">
                 {m.title}
               </span>
               <span className="mb-3 block text-[15px] font-semibold text-green tabular-nums">
                 {modePrice(m.id)} / 45 min
               </span>
-              <p className="mt-0 mb-5 text-[15.5px] leading-[1.65] text-body">
+              <p className="mt-0 mb-3 text-[15.5px] leading-[1.6] text-body md:mb-5">
                 {m.short}
               </p>
               <span className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-ink">

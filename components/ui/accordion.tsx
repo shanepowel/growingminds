@@ -45,9 +45,14 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
   );
 }
 
-function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+function AccordionContent({
+  className,
+  wrapperClassName,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Content> & { wrapperClassName?: string }) {
   return (
-    <AccordionPrimitive.Content data-slot="accordion-content" {...props}>
+    <AccordionPrimitive.Content data-slot="accordion-content" className={wrapperClassName} {...props}>
       <div className={cn("max-w-[66ch] pb-6 pr-8 text-[16px] leading-[1.7] text-body", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );

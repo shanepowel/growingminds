@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { facebookHref } from "@/lib/content";
@@ -58,6 +58,14 @@ export function ContactForm({
   const [mode, setMode] = useState<string>(defaultMode ?? "");
   const [yearGroup, setYearGroup] = useState<string>("");
   const [consent, setConsent] = useState(false);
+  // Open when a link has filled something in here that the parent should see.
+  const [showMore, setShowMore] = useState(
+    Boolean(
+      defaultSubjects?.length ||
+        defaultMode ||
+        (defaultMessage && defaultMessage !== site.form.defaultMessage),
+    ),
+  );
   const [fields, setFields] = useState({
     name: "",
     email: "",
@@ -173,79 +181,96 @@ export function ContactForm({
           {errors.yearGroup && <FieldError id="gm-year-error">{errors.yearGroup}</FieldError>}
         </FieldSet>
 
-        <Field>
-          <FieldLabel htmlFor="gm-phone">
-            Phone <span className="font-normal text-muted">(optional)</span>
-          </FieldLabel>
-          <Input
-            id="gm-phone"
-            name="phone"
-            {...bind("phone")}
-            type="tel"
-            autoComplete="tel"
-            placeholder="07000 000000"
-          />
-        </Field>
-
-        <FieldSet>
-          <FieldLegend>
-            Subjects you are interested in{" "}
-            <span className="font-normal text-muted">(optional)</span>
-          </FieldLegend>
-          <div className="flex flex-wrap gap-2">
-            {site.subjects.map((s) => (
-              <Chip
-                key={s.slug}
-                label={s.title}
-                selected={subjects.includes(s.title)}
-                onToggle={() => toggleSubject(s.title)}
+        <details
+          open={showMore || Boolean(errors.message)}
+          onToggle={(e) => setShowMore(e.currentTarget.open)}
+          className="group rounded-[10px] border border-rule"
+        >
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-[15px] font-semibold text-ink hover:text-green [&::-webkit-details-marker]:hidden">
+            <span>{site.form.moreDetail}</span>
+            <Plus
+              size={17}
+              strokeWidth={1.75}
+              aria-hidden
+              className="transition-transform duration-150 group-open:rotate-45"
+            />
+          </summary>
+          <FieldGroup className="border-t border-rule p-4">
+            <Field>
+              <FieldLabel htmlFor="gm-phone">
+                Phone <span className="font-normal text-muted">(optional)</span>
+              </FieldLabel>
+              <Input
+                id="gm-phone"
+                name="phone"
+                {...bind("phone")}
+                type="tel"
+                autoComplete="tel"
+                placeholder="07000 000000"
               />
-            ))}
-          </div>
-          {subjects.map((s) => (
-            <input key={s} type="hidden" name="subjects" value={s} />
-          ))}
-        </FieldSet>
+            </Field>
 
-        <FieldSet>
-          <FieldLegend>
-            Where would you like sessions?{" "}
-            <span className="font-normal text-muted">(optional)</span>
-          </FieldLegend>
-          <div className="flex flex-wrap gap-2">
-            {site.form.modeOptions.map((m) => (
-              <Chip
-                key={m.id}
-                label={m.label}
-                selected={mode === m.id}
-                onToggle={() => setMode((cur) => (cur === m.id ? "" : m.id))}
+            <FieldSet>
+              <FieldLegend>
+                Subjects you are interested in{" "}
+                <span className="font-normal text-muted">(optional)</span>
+              </FieldLegend>
+              <div className="flex flex-wrap gap-2">
+                {site.subjects.map((s) => (
+                  <Chip
+                    key={s.slug}
+                    label={s.title}
+                    selected={subjects.includes(s.title)}
+                    onToggle={() => toggleSubject(s.title)}
+                  />
+                ))}
+              </div>
+              {subjects.map((s) => (
+                <input key={s} type="hidden" name="subjects" value={s} />
+              ))}
+            </FieldSet>
+
+            <FieldSet>
+              <FieldLegend>
+                Where would you like sessions?{" "}
+                <span className="font-normal text-muted">(optional)</span>
+              </FieldLegend>
+              <div className="flex flex-wrap gap-2">
+                {site.form.modeOptions.map((m) => (
+                  <Chip
+                    key={m.id}
+                    label={m.label}
+                    selected={mode === m.id}
+                    onToggle={() => setMode((cur) => (cur === m.id ? "" : m.id))}
+                  />
+                ))}
+              </div>
+              {mode && <input type="hidden" name="mode" value={mode} />}
+            </FieldSet>
+
+            <Field data-invalid={errors.message ? true : undefined}>
+              <FieldLabel htmlFor="gm-msg">
+                How can I help? <span className="font-normal text-muted">(optional)</span>
+              </FieldLabel>
+              <Textarea
+                id="gm-msg"
+                name="message"
+                rows={4}
+                {...bind("message")}
+                placeholder="A sentence or two about how your child is getting on and what you would like help with."
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "gm-msg-error" : "gm-msg-hint"}
               />
-            ))}
-          </div>
-          {mode && <input type="hidden" name="mode" value={mode} />}
-        </FieldSet>
-
-        <Field data-invalid={errors.message ? true : undefined}>
-          <FieldLabel htmlFor="gm-msg">
-            How can I help? <span className="font-normal text-muted">(optional)</span>
-          </FieldLabel>
-          <Textarea
-            id="gm-msg"
-            name="message"
-            rows={4}
-            {...bind("message")}
-            placeholder="A sentence or two about how your child is getting on and what you would like help with."
-            aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? "gm-msg-error" : "gm-msg-hint"}
-          />
-          {errors.message ? (
-            <FieldError id="gm-msg-error">{errors.message}</FieldError>
-          ) : (
-            <FieldDescription id="gm-msg-hint">
-              {site.form.messageOptional} {site.form.childDataHint}
-            </FieldDescription>
-          )}
-        </Field>
+              {errors.message ? (
+                <FieldError id="gm-msg-error">{errors.message}</FieldError>
+              ) : (
+                <FieldDescription id="gm-msg-hint">
+                  {site.form.messageOptional} {site.form.childDataHint}
+                </FieldDescription>
+              )}
+            </Field>
+          </FieldGroup>
+        </details>
 
         <Field data-invalid={errors.consent ? true : undefined}>
           <FieldLabel
@@ -278,7 +303,7 @@ export function ContactForm({
           {errors.consent && <FieldError id="gm-consent-error">{errors.consent}</FieldError>}
         </Field>
 
-        <Turnstile />
+        <Turnstile resetKey={state} />
 
         {errors.form && (
           <div

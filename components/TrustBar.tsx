@@ -10,7 +10,7 @@ export function TrustBar() {
           {site.trust.map((t) => (
             <div
               key={t.title}
-              className="flex items-start gap-3.5 py-6 md:px-7 md:py-7 md:first:pl-0 md:last:pr-0"
+              className="flex items-start gap-3.5 py-4 md:px-7 md:py-7 md:first:pl-0 md:last:pr-0"
             >
               <span
                 aria-hidden

@@ -75,14 +75,14 @@ export function Hero() {
               Free 15 minute chat &middot; No contract &middot; Replies within one working day
             </p>
 
-            <p className="gm-serif mt-9 mb-0 border-t border-rule pt-5 text-[25px] leading-snug italic text-ink">
+            <p className="gm-serif mt-9 mb-0 hidden border-t border-rule pt-5 text-[25px] leading-snug italic text-ink sm:block">
               {site.hero.scriptNote}
             </p>
           </div>
 
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-[22px] border border-rule bg-surface">
-              <div className="relative min-h-[420px] w-full sm:min-h-[480px] lg:min-h-[520px]">
+              <div className="relative min-h-[340px] w-full sm:min-h-[480px] lg:min-h-[520px]">
                 <Image
                   src="/brand/hero.webp"
                   alt={site.hero.imageAlt}

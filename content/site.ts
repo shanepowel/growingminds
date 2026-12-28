@@ -123,6 +123,11 @@ export const site = {
     { icon: "monitor", title: "Online and home tutoring", body: "Flexible sessions online or face to face." },
   ],
 
+  curriculumPage: {
+    lead: "Five subjects, all aligned to the Key Stage 1 national curriculum and to the phonics scheme your child's school follows. Open the one you are thinking about.",
+    metaDescription: "Maths, Early Reading, Phonics, Handwriting and Writing for Key Stage 1, aligned to the national curriculum, and how a session works.",
+  },
+
   // `worry` is the parent's side of the problem, shown on the home cards.
   // `session` is one or more paragraphs.
   subjects: [
@@ -567,6 +572,8 @@ export const site = {
       chat: "I would like a free 15 minute chat about tutoring.",
       waterlooville: "I am looking for KS1 tutoring in or around Waterlooville.",
     } as Record<string, string>,
+    /** Folds the optional questions away so the form opens as three quick answers. */
+    moreDetail: "Add more detail (optional)",
     childDataHint: "Please do not include your child's name or anything sensitive. Year group is all I need to begin.",
     messageOptional: "Optional. A sentence is enough, or leave this blank and I will still reply.",
     defaultMessage: "I would like a free 15 minute chat about tutoring.",
