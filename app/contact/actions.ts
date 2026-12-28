@@ -83,7 +83,12 @@ async function sendEmails(data: {
   }
 
   const resend = new Resend(apiKey);
-  const to = process.env.CONTACT_TO_EMAIL || site.business.email;
+  // CONTACT_TO_EMAIL can hold several addresses, separated by commas.
+  const recipients = (process.env.CONTACT_TO_EMAIL ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  const to = recipients.length ? recipients : [site.business.email];
   const from =
     process.env.RESEND_FROM ||
     `Growing Minds Tutoring <${site.business.email}>`;
