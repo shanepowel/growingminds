@@ -73,13 +73,35 @@ export function ContactForm({
     message: defaultMessage ?? "",
   });
 
+  const [clearedErrors, setClearedErrors] = useState<
+    Partial<Record<"name" | "email" | "yearGroup" | "message" | "consent", true>>
+  >({});
+
+  useEffect(() => {
+    setClearedErrors({});
+  }, [state]);
+
+  const clearError = (key: "name" | "email" | "yearGroup" | "message" | "consent") => {
+    setClearedErrors((cur) => (cur[key] ? cur : { ...cur, [key]: true }));
+  };
+
   const bind = (key: keyof typeof fields) => ({
     value: fields[key],
-    onChange: (e: { target: { value: string } }) =>
-      setFields((f) => ({ ...f, [key]: e.target.value })),
+    onChange: (e: { target: { value: string } }) => {
+      setFields((f) => ({ ...f, [key]: e.target.value }));
+      if (key === "name" || key === "email" || key === "message") clearError(key);
+    },
   });
 
-  const errors = state.errors ?? {};
+  const serverErrors = state.errors ?? {};
+  const errors = {
+    name: clearedErrors.name ? undefined : serverErrors.name,
+    email: clearedErrors.email ? undefined : serverErrors.email,
+    yearGroup: clearedErrors.yearGroup ? undefined : serverErrors.yearGroup,
+    message: clearedErrors.message ? undefined : serverErrors.message,
+    consent: clearedErrors.consent ? undefined : serverErrors.consent,
+    form: serverErrors.form,
+  };
 
   useEffect(() => {
     if (state.status !== "success") return;
@@ -173,7 +195,10 @@ export function ContactForm({
                 label={y}
                 role="radio"
                 selected={yearGroup === y}
-                onToggle={() => setYearGroup(y)}
+                onToggle={() => {
+                  setYearGroup(y);
+                  clearError("yearGroup");
+                }}
               />
             ))}
           </div>
@@ -283,7 +308,10 @@ export function ContactForm({
             <Checkbox
               id="gm-consent"
               checked={consent}
-              onCheckedChange={(v) => setConsent(v === true)}
+              onCheckedChange={(v) => {
+                setConsent(v === true);
+                if (v === true) clearError("consent");
+              }}
               aria-invalid={!!errors.consent}
               aria-describedby={errors.consent ? "gm-consent-error" : undefined}
               className="mt-0.5"
